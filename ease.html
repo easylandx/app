@@ -359,6 +359,26 @@ html.m-violet{--bg:#C98CFF; --solid:#F0DDFF; --n1:#F4FF3D; --n-cyan:#00E5FF; --n
 }
 /* See examples button: neon yellow, same as mobile Demos */
 .btn.btn-demo{--c:#FFFF00}
+/* ---------- toggle modes: monochrome + phosphor (whole screen, embedded webs included) ---------- */
+html.m-mono{background:#ECECEC}
+html.m-mono body{--bg:#ECECEC; background-color:#ECECEC}
+html.m-mono body>*{-webkit-filter:grayscale(1) contrast(1.08); filter:grayscale(1) contrast(1.08)}
+
+html.m-phos{color-scheme:dark; background:#020A04}
+html.m-phos body{--bg:#020A04; --tx:#39FF74; --dim:#2BD962; --a:#39FF74; --a-ink:#020A04; --ok:#39FF74; --warn:#39FF74; --neon:#39FF74; --vio:#39FF74; --solid:#03140A; --line:rgba(57,255,116,.45); --line2:rgba(57,255,116,.08); --panel:rgba(57,255,116,.03); --bar:#03140A; --n1:#39FF74; background:#020A04}
+html.m-phos body *{color:#39FF74!important; border-color:#1F9E49!important; box-shadow:none!important}
+html.m-phos body :is(.btn,.mbtn,.chip,.offer,.offer-d,.offer-c,.foot>a,.tabs button,.stabs button,.cur button,.code,.tabbar,.tabbar button,.tabbar a,.sample-menu,.sdg-card,.demo-hint,.paid-banner){background:#03140A!important}
+html.m-phos #pwa-install,html.m-phos #pwa-tip{background:#03140A!important}
+html.m-phos body :is(.btn-main,.btn-demo,.offer-d,.tabs button[aria-selected=true],.cur button[aria-pressed=true],.tabbar .demos),
+html.m-phos body :is(.btn-main,.btn-demo,.offer-d,.tabs button[aria-selected=true],.cur button[aria-pressed=true],.tabbar .demos) *{background:#39FF74!important; color:#020A04!important}
+html.m-phos body .btn:hover{filter:brightness(1.15)}
+html.m-phos body :is(.dot,.chip i){background:#39FF74!important}
+html.m-phos body .demo-hint::after{background:#03140A}
+html.m-phos body :is(img,.flag){-webkit-filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3.5); filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3.5)}
+html.m-phos body .screen{background:#020A04}
+html.m-phos body .screen iframe{-webkit-filter:grayscale(1) contrast(1.1); filter:grayscale(1) contrast(1.1)}
+/* green layer over the embedded web; clicks pass through */
+html.m-phos body .screen::after{display:block; content:""; position:absolute; inset:0; height:auto; background:#39FF74; mix-blend-mode:multiply; box-shadow:none; opacity:1; animation:none; transform:none; pointer-events:none; z-index:2}
 </style>
 </head>
 <body data-pane="mission">
@@ -484,17 +504,17 @@ html.m-violet{--bg:#C98CFF; --solid:#F0DDFF; --n1:#F4FF3D; --n-cyan:#00E5FF; --n
 /* ===== Status color: red / orange / yellow / green / blue / indigo / violet ===== */
 (function(){
   var h=document.documentElement,b=document.getElementById('modeBtn'),l=document.getElementById('modeLbl'),K='easylandx-hud';
-  var ORDER=['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'], NAMES=['Rojo', 'Naranja', 'Amarillo', 'Verde', 'Azul', 'Índigo', 'Violeta'], BG=['#FF4D5E', '#FF9A1F', '#F4FF3D', '#2BFF88', '#4DA3FF', '#8C84FF', '#C98CFF'], i=2;
+  var ORDER=['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet', 'mono', 'phos'], NAMES=['Rojo', 'Naranja', 'Amarillo', 'Verde', 'Azul', 'Índigo', 'Violeta', 'Monocromo', 'Fósforo'], BG=['#FF4D5E', '#FF9A1F', '#F4FF3D', '#2BFF88', '#4DA3FF', '#8C84FF', '#C98CFF', '#ECECEC', '#020A04'], i=2;
   function apply(){
     ORDER.forEach(function(k){h.classList.remove('m-'+k)});
     h.classList.add('m-'+ORDER[i]);
     var tc=document.querySelector('meta[name=theme-color]'); if(tc) tc.setAttribute('content',BG[i]);
-    b.setAttribute('aria-label','Cambiar el color de estado a '+NAMES[(i+1)%7].toLowerCase());
-    l.textContent=NAMES[(i+1)%7];
+    b.setAttribute('aria-label','Cambiar el color de estado a '+NAMES[(i+1)%ORDER.length].toLowerCase());
+    l.textContent=NAMES[(i+1)%ORDER.length];
   }
   try{var j=ORDER.indexOf(localStorage.getItem(K)); if(j>-1) i=j;}catch(e){}
   apply();
-  b.addEventListener('click',function(){ i=(i+1)%7; apply(); try{localStorage.setItem(K,ORDER[i]);}catch(e){} });
+  b.addEventListener('click',function(){ i=(i+1)%ORDER.length; apply(); try{localStorage.setItem(K,ORDER[i]);}catch(e){} });
 })();
 </script>
 
