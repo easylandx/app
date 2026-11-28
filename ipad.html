@@ -156,7 +156,7 @@ const FALL='work make give disc parad core swan scou how brai trig change influe
 let S=[], cur=0;
 
 // ---- Settings: fill these in ----
-const WA_NUMBER='';   // WhatsApp number, digits only with country code (e.g. 34600123456). Empty = visitor picks the contact.
+const WA_NUMBER='34609204298';   // YOUR WhatsApp number, digits only with country code (e.g. 34600123456). Required for the chat to open directly.
 const GA_ID='';       // Google Analytics ID (G-XXXXXXXXXX). Empty = tracking off.
 // ---- Usage tracking (Google Analytics, consent mode: no cookies until consent is granted) ----
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -176,7 +176,9 @@ function ga(name,extra){
 let vt=null,autoNav=false;
 function waLink(){
   const u=shareUrl(),m='Hi! I saw the “'+nm()+'” site on EasyLandX and I’d like a page like this one.\n'+u;
-  return 'https://wa.me/'+WA_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent(m);
+  // straight into the chat with the message ready: WhatsApp app on phones, WhatsApp Web on desktop (no picker, no landing page)
+  const n=WA_NUMBER.replace(/\D/g,''),phone=matchMedia('(pointer:coarse)').matches;
+  return (phone?'https://api.whatsapp.com/send':'https://web.whatsapp.com/send')+'?phone='+n+'&text='+encodeURIComponent(m);
 }
 function flash(txt){const c=$('#count');c.textContent=txt;c.classList.add('show');clearTimeout(ct);ct=setTimeout(()=>c.classList.remove('show'),1800)}
 
