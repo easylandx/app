@@ -131,7 +131,23 @@ html.m-phos body .screen{background:#020A04}
 html.m-phos body .screen iframe{-webkit-filter:grayscale(1) contrast(1.1); filter:grayscale(1) contrast(1.1)}
 /* green layer over each preview; clicks pass through */
 html.m-phos body .screen::after{content:""; position:absolute; inset:0; background:#39FF74; mix-blend-mode:multiply; pointer-events:none; z-index:2}
+
+/* ---------- card actions + toast ---------- */
+.acts{display:grid; gap:8px; margin-top:14px}
+.acts .btn{width:100%; min-height:40px; padding:9px 10px; text-align:center; cursor:pointer; font-family:var(--f)}
+.acts .btn-share{--c:var(--solid)}
+.acts svg{width:14px; height:14px; flex:none}
+.toast{position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:60; transform:translateX(-50%); max-width:calc(100% - 32px); width:max-content; padding:10px 16px; border:1px solid var(--tx); border-radius:3px; background:var(--solid); color:var(--tx); font:600 12.5px/1.35 var(--f); box-shadow:3px 3px 0 var(--tx); overflow-wrap:anywhere}
+html.m-phos body .toast{background:#03140A}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C32H6BV2R3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C32H6BV2R3');
+</script>
 </head>
 <body>
 
@@ -1210,6 +1226,109 @@ html.m-phos body .screen::after{content:""; position:absolute; inset:0; backgrou
   var url=mobile?"https://wa.me/"+NUMBER+"?text="+encodeURIComponent(TEXT):"https://web.whatsapp.com/send?phone="+NUMBER+"&text="+encodeURIComponent(TEXT);
   var links=document.querySelectorAll('a[href*="whatsapp.com/send"]');
   for(var i=0;i<links.length;i++){ links[i].href=url; links[i].target="_blank"; links[i].rel="noopener"; }
+})();
+</script>
+<script>
+/* «Quiero una como esta», compartir y medición */
+(function(){
+  var NUMBER="34609204298";
+  var T={"wantLabel": "Quiero una como esta", "want": "¡Hola! Quiero una como esta: ", "shareLabel": "Compartir", "shareText": "Echa un vistazo a este ejemplo: ", "copied": "✅ Enlace copiado. Pégalo donde quieras.", "manual": "Copia este enlace:"};
+  var ua=navigator.userAgent||"";
+  var mobile=/android|iphone|ipad|ipod|mobile/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  function waUrl(text){
+    return (mobile?"https://wa.me/"+NUMBER+"?":"https://web.whatsapp.com/send?phone="+NUMBER+"&")+"text="+encodeURIComponent(text);
+  }
+  function send(name,params){
+    if(!window.gtag) return;
+    params.transport_type="beacon";
+    try{ gtag("event",name,params); }catch(e){}
+  }
+  var ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg>';
+
+  var info=new WeakMap();
+  Array.prototype.forEach.call(document.querySelectorAll("#cardsGrid .card"),function(card){
+    var a=card.querySelector("h3 a"); if(!a) return;
+    var name=a.textContent.trim(), url=a.href;
+    var d={example_id:new URL(url).pathname.replace(/^\//,""), example_name:name.slice(0,100), url:url};
+    info.set(card,d);
+
+    var box=document.createElement("div"); box.className="acts";
+
+    var want=document.createElement("a");
+    want.className="btn btn-wa btn-want";
+    want.href=waUrl(T.want+name+"\n"+url);
+    want.target="_blank"; want.rel="noopener";
+    want.textContent="💬 "+T.wantLabel;
+    want.setAttribute("aria-label",T.wantLabel+": "+name);
+
+    var share=document.createElement("button");
+    share.type="button"; share.className="btn btn-share";
+    share.innerHTML=ICON+"<span></span>";
+    share.lastChild.textContent=T.shareLabel;
+    share.setAttribute("aria-label",T.shareLabel+": "+name);
+    share.addEventListener("click",function(){ shareExample(d); });
+
+    box.appendChild(want); box.appendChild(share);
+    card.appendChild(box);
+  });
+
+  /* ----- share: native menu on phones and tablets, copied link on computers ----- */
+  function shared(d,method){
+    send("share",{method:method, content_type:"example", item_id:d.example_id, example_id:d.example_id, example_name:d.example_name});
+  }
+  function shareExample(d){
+    if(mobile && navigator.share){
+      navigator.share({title:d.example_name+" · EasyLandX", text:T.shareText+d.example_name, url:d.url})
+        .then(function(){ shared(d,"native"); })
+        .catch(function(err){ if(!err||err.name!=="AbortError") copy(d); });
+    } else copy(d);
+  }
+  function legacyCopy(text){
+    var t=document.createElement("textarea"), ok=false, prev=document.activeElement;
+    t.value=text; t.setAttribute("readonly",""); t.style.cssText="position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(t); t.select();
+    try{ ok=document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(t);
+    if(prev&&prev.focus) prev.focus({preventScroll:true});
+    return ok;
+  }
+  function copy(d){
+    function done(){ toast(T.copied); shared(d,"copy_link"); }
+    function fallback(){ if(legacyCopy(d.url)) done(); else window.prompt(T.manual,d.url); }
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(d.url).then(done,fallback);
+    else fallback();
+  }
+
+  var tEl=document.createElement("div"), tTimer=0;
+  tEl.className="toast"; tEl.setAttribute("role","status"); tEl.hidden=true;
+  document.body.appendChild(tEl);
+  function toast(msg){
+    tEl.textContent=msg; tEl.hidden=false;
+    clearTimeout(tTimer); tTimer=setTimeout(function(){ tEl.hidden=true; },2600);
+  }
+
+  /* ----- measurement (Google Analytics 4) ----- */
+  function track(e){
+    if(e.type==="auxclick" && e.button!==1) return;
+    var a=e.target.closest&&e.target.closest("a"); if(!a) return;
+    var card=a.closest(".card"), d=card&&info.get(card);
+    var loc=d?"example_card":a.closest(".top")?"header":a.closest(".intro")?"intro":a.closest(".foot")?"footer":"page";
+    var p={cta_location:loc};
+    if(d){ p.example_id=d.example_id; p.example_name=d.example_name; }
+    if(/wa\.me|whatsapp\.com/.test(a.href)){
+      p.cta_text=a.textContent.replace(/\s+/g," ").trim().slice(0,60);
+      send("whatsapp_click",p);
+      var lead={method:"whatsapp",cta_location:loc};
+      if(d){ lead.example_id=d.example_id; lead.example_name=d.example_name; }
+      send("generate_lead",lead);
+    } else if(d && a.closest("h3")){
+      send("example_open",p);
+    } else if(a.matches(".offerbar,.btn-main")){
+      p.cta_name="offer"; send("cta_click",p);
+    }
+  }
+  document.addEventListener("click",track,true);
+  document.addEventListener("auxclick",track,true);
 })();
 </script>
 </body>
