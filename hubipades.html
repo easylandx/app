@@ -80,6 +80,11 @@ html.m-phos body :is(.glass,.b,input,.res,.count,.hint,.screen,.slide){backgroun
 html.m-phos body :is(.res .on,.res div:hover),html.m-phos body :is(.res .on,.res div:hover) *{background:#39FF74!important;color:#020A04!important}
 html.m-phos body .slide iframe{-webkit-filter:grayscale(1) contrast(1.1);filter:grayscale(1) contrast(1.1)}
 html.m-phos body .slide::after{content:"";position:absolute;inset:0;background:#39FF74;mix-blend-mode:multiply;pointer-events:none;z-index:2}
+
+/* CTA + share */
+.cta{position:fixed;z-index:19;display:flex;gap:8px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px);right:max(calc(50% - var(--w)/2 + 14px),calc(env(safe-area-inset-right,0px) + 14px))}
+.cta.hide{display:none}
+#wa{--c:var(--n1)}#share{--c:var(--n-cyan)}
 </style>
 </head>
 <body>
@@ -97,6 +102,10 @@ html.m-phos body .slide::after{content:"";position:absolute;inset:0;background:#
   <button class="b" id="next" aria-label="Ejemplo siguiente">▶</button>
   <button class="b" id="mode" aria-label="Cambiar color de estado" title="Cambiar color de estado">◐</button>
   <button class="b" id="tg" aria-label="Ocultar o mostrar controles">▾</button>
+</div>
+<div class="cta" id="cta">
+  <a class="b" id="wa" href="#" target="_blank" rel="noopener">💬 Quiero una como esta</a>
+  <button class="b" id="share" aria-label="Compartir este ejemplo" title="Compartir este ejemplo">📤</button>
 </div>
 <div class="hint">Desliza ⇄ para cambiar de ejemplo · desliza ↕ para desplazarte · © 2026 EasyLandX</div>
 
@@ -212,6 +221,29 @@ const DATA=[
 const FALLBACK=DATA.map(d=>({t:d[0]+' '+d[1],n:d[1],u:B+d[2]}));
 let S=[], cur=0;
 
+// ---- Settings: fill these in ----
+const WA_NUMBER='';   // WhatsApp number, digits only with country code (e.g. 34600123456). Empty = visitor picks the contact.
+const GA_ID='';       // Google Analytics ID (G-XXXXXXXXXX). Empty = tracking off.
+// ---- Usage tracking (Google Analytics, consent mode: no cookies until consent is granted) ----
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('easylandx-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}
+window.easylandxConsent=ok=>{gtag('consent','update',{analytics_storage:ok?'granted':'denied'});try{localStorage.setItem('easylandx-consent',ok?'granted':'denied')}catch(e){}};
+if(GA_ID){
+  const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);document.head.appendChild(g);
+  gtag('js',new Date());gtag('config',GA_ID);
+}
+function ga(name,extra){
+  if(!GA_ID||!S[cur])return;
+  gtag('event',name,Object.assign({example_name:S[cur].n,example_url:S[cur].u,lang:document.documentElement.lang},extra||{}));
+}
+let vt=null,autoNav=false;
+function waLink(){
+  const s=S[cur],m='Hola, vi el ejemplo «'+s.n+'» en EasyLandX y quiero una página como esta.\n'+s.u;
+  return 'https://wa.me/'+WA_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent(m);
+}
+function flash(txt){const c=$('#count');c.textContent=txt;c.classList.add('show');clearTimeout(ct);ct=setTimeout(()=>c.classList.remove('show'),1800)}
+
 function sizeF(f){const k=scr.clientWidth/W;f.style.width=W+'px';f.style.height=(scr.clientHeight/k)+'px';f.style.transform='scale('+k+')'}
 function sync(){
   [...track.children].forEach((sl,i)=>{
@@ -223,6 +255,7 @@ function sync(){
 function ui(){
   if(document.activeElement!==q)q.value=S[cur].t;
   $('#open').href=S[cur].u;
+  $('#wa').href=waLink();
 }
 function go(i){
   i=(i+S.length)%S.length;
@@ -232,6 +265,7 @@ function go(i){
   if(far){const sl=track.children[cur];sl.classList.remove('pop');void sl.offsetWidth;sl.classList.add('pop')}
   ui();
   if(chg)showCount();
+  if(chg||vt===null){const au=autoNav;clearTimeout(vt);vt=setTimeout(()=>ga('example_view',{auto:au}),2500)} // counts a view after 2.5 s on screen
 }
 let ct;
 function showCount(){
@@ -408,7 +442,16 @@ $('#prev').onclick=()=>go(cur-1);
 $('#next').onclick=()=>go(cur+1);
 $('#rnd').onclick=rnd;
 ['pointerup','touchend'].forEach(ev=>$('#bar').addEventListener(ev,enterFS,{passive:true}));
-$('#tg').onclick=()=>{const m=$('#bar').classList.toggle('min');$('#tg').textContent=m?'▴':'▾'};
+$('#tg').onclick=()=>{const m=$('#bar').classList.toggle('min');$('#tg').textContent=m?'▴':'▾';$('#cta').classList.toggle('hide',m)};
+$('#open').addEventListener('click',()=>ga('example_open'));
+$('#wa').addEventListener('click',()=>ga('whatsapp_click'));
+$('#share').onclick=async()=>{
+  const s=S[cur],d={title:s.n+' · EasyLandX',text:s.n,url:s.u};
+  ga('example_share',{method:navigator.share?'native':'copy'});
+  if(navigator.share){try{await navigator.share(d)}catch(e){}return}
+  try{await navigator.clipboard.writeText(s.u);flash('Enlace copiado')}
+  catch(e){window.prompt('Copia el enlace',s.u)}
+};
 addEventListener('keydown',e=>{
   if(document.activeElement===q)return;
   if(e.key==='ArrowRight')go(cur+1);
@@ -432,7 +475,7 @@ const AP_EVERY=8000, AP_IDLE=16000;
 let apTimer=null, idleTimer=null;
 function apStart(){
   clearInterval(apTimer);
-  apTimer=setInterval(()=>{ if(document.hidden||document.activeElement===q||S.length<2)return; go(cur+1) },AP_EVERY);
+  apTimer=setInterval(()=>{ if(document.hidden||document.activeElement===q||S.length<2)return; autoNav=true;go(cur+1);autoNav=false },AP_EVERY);
 }
 function userAct(){
   clearInterval(apTimer);apTimer=null;
