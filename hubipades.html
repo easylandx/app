@@ -1,48 +1,85 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="m-yellow">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ff8a73">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#F4FF3D">
 <title>EasyLandX · Muestrario de Ejemplos para Negocios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--coral:#ff8a73;--mint:#7fe3c1;--sky:#7cc6ff;--lilac:#c9a9ff;--sun:#ffe27a;--ink:#2b1d3a;--w:min(100vw,560px,max(390px,50dvh))}
+:root{
+  color-scheme:light;
+  --bg:#F4FF3D; --line:rgba(3,26,46,.40); --line2:rgba(3,26,46,.15);
+  --a:#031A2E; --tx:#031A2E; --dim:#14304A; --solid:#FFFEC4;
+  --n1:#FF2BD6; --n-cyan:#00E5FF; --n-green:#2BFF88; --n-orange:#FF9A1F; --n-violet:#C98CFF; --n-blue:#4DA3FF; --n-coral:#FF4D5E;
+  --f:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --w:min(100vw,560px,max(390px,50dvh));
+}
+html.m-red{--bg:#FF4D5E; --solid:#FFD3D7; --n1:#F4FF3D; --n-coral:#FF2BD6}
+html.m-orange{--bg:#FF9A1F; --solid:#FFE3C2; --n-orange:#F4FF3D}
+html.m-yellow{--bg:#F4FF3D; --solid:#FFFEC4}
+html.m-green{--bg:#2BFF88; --solid:#D0FFE6; --n-green:#F4FF3D}
+html.m-blue{--bg:#4DA3FF; --solid:#D3E8FF; --n1:#F4FF3D}
+html.m-indigo{--bg:#8C84FF; --solid:#DCD9FF; --n1:#F4FF3D}
+html.m-violet{--bg:#C98CFF; --solid:#F0DDFF; --n1:#F4FF3D; --n-violet:#FF2BD6}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden}
 html.touch,html.touch body{height:auto;overflow:visible;overscroll-behavior:none}
 html.touch body{min-height:calc(100dvh + 400px)}
-html{background:#ff8a73} /* colour around the notch / island: change here and in the theme-color meta */
-body{background:transparent;color:var(--ink);font:15px/1.3 -apple-system,system-ui,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
-.bg{position:fixed;inset:0;touch-action:none;cursor:grab;background:linear-gradient(90deg,var(--coral) 0 20%,var(--sun) 20% 40%,var(--mint) 40% 60%,var(--sky) 60% 80%,var(--lilac) 80% 100%)}
+html{
+  background:
+    radial-gradient(900px 520px at 50% 30%,rgba(255,255,255,.35),transparent 70%),
+    linear-gradient(var(--line2) .5px,transparent .5px) 0 0/32px 32px,
+    linear-gradient(90deg,var(--line2) .5px,transparent .5px) 0 0/32px 32px,
+    var(--bg);
+}
+body{background:transparent;color:var(--tx);font:500 13.5px/1.3 var(--f);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+.bg{position:fixed;inset:0;touch-action:none;cursor:grab}
 .desk{--w:100vw}
-.desk .screen{box-shadow:none}
+.desk .screen{box-shadow:none;border:0}
 .desk .bg{display:none}
-.screen{position:fixed;top:0;bottom:0;width:var(--w);left:calc(50% - var(--w)/2);overflow:hidden;background:#fff7e8;z-index:1;box-shadow:0 0 50px rgba(80,40,0,.25)}
+.screen{position:fixed;top:0;bottom:0;width:var(--w);left:calc(50% - var(--w)/2);overflow:hidden;background:var(--solid);z-index:1;border-left:.5px solid var(--line);border-right:.5px solid var(--line)}
 .track{position:absolute;inset:0;display:flex;will-change:transform}
-.slide{flex:0 0 100%;position:relative;overflow:hidden;background:#fff7e8}
+.slide{flex:0 0 100%;position:relative;overflow:hidden;background:var(--solid)}
 .slide.pop{animation:pop .35s ease}
 @keyframes pop{from{opacity:0;transform:scale(.96)}}
-.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12%;font-weight:800;font-size:20px;color:var(--ink)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12%;font-weight:600;font-size:16px;color:var(--tx)}
 .slide iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0}
 .zone{position:absolute;top:0;bottom:0;width:26px;z-index:5;touch-action:none;cursor:grab}
 .zl{left:0}.zr{right:0}
-.glass{touch-action:pan-y;position:fixed;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;padding:8px;border-radius:18px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);width:min(96vw,500px)}
+
+/* control bar */
+.glass{touch-action:pan-y;position:fixed;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;padding:8px;border-radius:3px;background:var(--solid);border:1px solid var(--tx);box-shadow:2px 2px 0 var(--tx);width:min(96vw,500px)}
 .bar{bottom:max(12px,env(safe-area-inset-bottom))}
 .bar.min{width:auto}.bar.min>*:not(#tg):not(.count){display:none}
-.count{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);padding:5px 12px;border-radius:14px;background:var(--sun);border:2px solid var(--ink);font:700 13px/1 inherit;font-family:inherit;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s}
+.count{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);padding:5px 12px;border-radius:99px;background:var(--n-orange);border:1px solid var(--tx);font:600 12px/1 var(--f);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s}
 .count.show{opacity:1;transform:translateX(-50%)}
-.b{border:2px solid var(--ink);border-radius:12px;padding:8px 11px;font:700 15px inherit;font-family:inherit;background:var(--coral);color:var(--ink);cursor:pointer;white-space:nowrap;text-decoration:none}
-.b:active{transform:scale(.95)}
-#prev{background:var(--sky)}#rnd{background:var(--sun)}#open{background:var(--mint)}#next{background:var(--sky)}#tg{background:var(--lilac)}
-input{flex:1;min-width:0;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:9px 11px;font:inherit;-webkit-user-select:text;user-select:text}
-input:focus{outline:0;box-shadow:0 0 0 3px var(--lilac)}
-.res{position:absolute;bottom:calc(100% + 10px);left:0;right:0;background:#fff;border:2px solid var(--ink);border-radius:14px;max-height:45vh;overflow:auto;display:none;box-shadow:5px 5px 0 var(--ink)}
-.res div{padding:8px 12px;cursor:pointer;border-bottom:1px solid rgba(43,29,58,.12)}
-.res div:hover,.res .on{background:var(--mint)}
-.res small{display:block;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hint{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:19;background:var(--sun);border:2px solid var(--ink);color:var(--ink);padding:7px 12px;border-radius:14px;font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none;animation:fade 6s forwards}
+.b{border:1px solid var(--tx);border-radius:3px;padding:8px 11px;font:600 14px var(--f);background:var(--c,var(--n-cyan));color:var(--tx);cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:2px 2px 0 var(--tx);transition:transform .12s,box-shadow .12s}
+.b:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--tx)}
+.b:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--tx)}
+#prev,#next{--c:var(--n-cyan)}#rnd{--c:var(--n-orange)}#open{--c:var(--n-green)}#tg{--c:var(--n-violet)}#mode{--c:var(--n1)}
+input{flex:1;min-width:0;border-radius:3px;border:1px solid var(--tx);background:var(--solid);color:var(--tx);padding:9px 11px;font:500 12.5px var(--f);-webkit-user-select:text;user-select:text}
+input:focus{outline:0;box-shadow:3px 3px 0 var(--tx)}
+input::placeholder{color:var(--dim);opacity:.8}
+.res{position:absolute;bottom:calc(100% + 10px);left:0;right:0;background:var(--solid);border:1px solid var(--tx);border-radius:3px;max-height:45vh;overflow:auto;display:none;box-shadow:3px 3px 0 var(--tx)}
+.res div{padding:8px 12px;cursor:pointer;border-bottom:.5px solid var(--line)}
+.res div:hover,.res .on{background:var(--n-green)}
+.res small{display:block;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:19;background:var(--solid);border:1px solid var(--tx);color:var(--tx);padding:6px 12px;border-radius:3px;font-size:11.5px;font-weight:600;white-space:nowrap;pointer-events:none;animation:fade 6s forwards}
 @keyframes fade{0%,70%{opacity:1}100%{opacity:0}}
-@media(max-width:480px){.b{padding:8px 9px;font-size:14px}.glass{gap:6px;padding:7px}.hint{white-space:normal;width:86vw;text-align:center}}
+@media(max-width:480px){.b{padding:8px 9px;font-size:13px}.glass{gap:6px;padding:7px}.hint{white-space:normal;width:86vw;text-align:center}}
+
+/* modos extra: monocromo + fósforo */
+html.m-mono{background:#ECECEC}
+html.m-mono body>*{-webkit-filter:grayscale(1) contrast(1.08);filter:grayscale(1) contrast(1.08)}
+html.m-phos{color-scheme:dark;background:#020A04;--bg:#020A04;--tx:#39FF74;--dim:#2BD962;--a:#39FF74;--solid:#03140A;--line:rgba(57,255,116,.45);--line2:rgba(57,255,116,.08);--n1:#39FF74}
+html.m-phos body *{color:#39FF74!important;border-color:#1F9E49!important;box-shadow:none!important}
+html.m-phos body :is(.glass,.b,input,.res,.count,.hint,.screen,.slide){background:#03140A!important}
+html.m-phos body :is(.res .on,.res div:hover),html.m-phos body :is(.res .on,.res div:hover) *{background:#39FF74!important;color:#020A04!important}
+html.m-phos body .slide iframe{-webkit-filter:grayscale(1) contrast(1.1);filter:grayscale(1) contrast(1.1)}
+html.m-phos body .slide::after{content:"";position:absolute;inset:0;background:#39FF74;mix-blend-mode:multiply;pointer-events:none;z-index:2}
 </style>
 </head>
 <body>
@@ -58,17 +95,38 @@ input:focus{outline:0;box-shadow:0 0 0 3px var(--lilac)}
   <input id="q" type="search" placeholder="Buscar tipo de negocio…" autocomplete="off" aria-label="Ejemplo actual y búsqueda">
   <a class="b" id="open" href="#" target="_blank" rel="noopener" title="Abrir en una pestaña nueva" aria-label="Abrir en una pestaña nueva">↗</a>
   <button class="b" id="next" aria-label="Ejemplo siguiente">▶</button>
+  <button class="b" id="mode" aria-label="Cambiar color de estado" title="Cambiar color de estado">◐</button>
   <button class="b" id="tg" aria-label="Ocultar o mostrar controles">▾</button>
 </div>
 <div class="hint">Desliza ⇄ para cambiar de ejemplo · desliza ↕ para desplazarte · © 2026 EasyLandX</div>
 
 <script>
 if(matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('touch');
+// color de estado: misma preferencia guardada que la página de inicio (se sincroniza en vivo)
+(function(){
+  const h=document.documentElement,b=document.getElementById('mode'),K='easylandx-hud';
+  const ORDER=['red','orange','yellow','green','blue','indigo','violet','mono','phos'];
+  const NAMES=['Rojo','Naranja','Amarillo','Verde','Azul','Índigo','Violeta','Monocromo','Fósforo'];
+  const BG=['#FF4D5E','#FF9A1F','#F4FF3D','#2BFF88','#4DA3FF','#8C84FF','#C98CFF','#ECECEC','#020A04'];
+  let i=2;
+  function apply(){
+    ORDER.forEach(k=>h.classList.remove('m-'+k));
+    h.classList.add('m-'+ORDER[i]);
+    const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',BG[i]);
+    b.title='Cambiar color de estado a '+NAMES[(i+1)%ORDER.length];
+    b.setAttribute('aria-label',b.title);
+  }
+  function load(){try{const j=ORDER.indexOf(localStorage.getItem(K));if(j>-1)i=j}catch(e){}}
+  load();apply();
+  b.addEventListener('click',()=>{i=(i+1)%ORDER.length;apply();try{localStorage.setItem(K,ORDER[i])}catch(e){}});
+  addEventListener('storage',e=>{if(e.key===K){load();apply()}});
+})();
+
 const B='https://easylandx.github.io/';
 let W=390; // page width in CSS px: phone width, or the real window width on desktop
 const $=s=>document.querySelector(s), track=$('#track'), scr=$('#screen'), q=$('#q'), res=$('#res');
 
-// All 80 examples copied from the cards in hubes.html: [icon, title, path]
+// Todos los ejemplos (80): [icono, título, ruta]
 const DATA=[
   ["🏡","Alojamientos Rurales","why/rural.html"],
   ["🏕️","Turismo de Aventura y Experiencias","why/aventura.html"],
@@ -151,66 +209,8 @@ const DATA=[
   ["🦶","Podología","why/podoes.html"],
   ["👓","Ópticas y centros auditivos","why/optic.html"]
 ];
-const HUB=B+'app/hubes.html';
-const HUBS=[HUB,B+'hubes.html',B+'app/hubes/index.html',B+'hubes/index.html']; // possible locations of the hub page
 const FALLBACK=DATA.map(d=>({t:d[0]+' '+d[1],n:d[1],u:B+d[2]}));
 let S=[], cur=0;
-
-// fetch with timeout
-async function getText(url,ms){
-  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||8000);
-  try{const r=await fetch(url,{signal:ac.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.text()}
-  finally{clearTimeout(t)}
-}
-// parse the hub html: first the <a class="card"> boxes, otherwise any link to another .html page of the site
-function parseHub(html,base){
-  const doc=new DOMParser().parseFromString(html,'text/html');
-  const seen=new Set(),list=[];
-  const add=(a,strict)=>{
-    let u;try{u=new URL(a.getAttribute('href'),base).href}catch(e){return}
-    u=u.split('#')[0];
-    // Force Spanish versions for these two examples, even if the fetched hub
-    // still contains links to the old English pages.
-    try{
-      const parsed=new URL(u);
-      if(parsed.pathname.replace(/\/$/,'').toLowerCase().endsWith('/why/hair.html')) parsed.pathname=parsed.pathname.replace(/hair\.html$/i,'haires.html');
-      if(parsed.pathname.replace(/\/$/,'').toLowerCase().endsWith('/why/garden.html')) parsed.pathname=parsed.pathname.replace(/garden\.html$/i,'gardenes.html');
-      u=parsed.href;
-    }catch(e){}
-    // Exclude the example that links to app/89e.html
-    if(/\/app\/89e\.html(?:$|[?#])/i.test(u))return;
-    if(!/^https?:/.test(u)||seen.has(u)||u===base)return;
-    if(!strict&&(!/\.html?$/i.test(u)||u.indexOf(B)!==0))return;
-    const h=a.querySelector('h1,h2,h3,h4,strong,b'),i=a.querySelector('.card-icon,.icon,.emoji');
-    let n=((h||a).textContent||'').trim().replace(/\s+/g,' ');
-    if(!h&&n.length>90)n=n.slice(0,90);
-    if(!n)return;
-    const ic=i?i.textContent.trim():'';
-    seen.add(u);list.push({t:(ic&&n.indexOf(ic)!==0?ic+' ':'')+n,n,u});
-  };
-  doc.querySelectorAll('a.card, a[class*="card"]').forEach(a=>add(a,true));
-  if(list.length<5){seen.clear();list.length=0;doc.querySelectorAll('a[href]').forEach(a=>add(a,false))}
-  return list;
-}
-let LIVE=false;
-async function loadList(){
-  for(const hub of HUBS){
-    const url=hub+(hub.indexOf('?')<0?'?v=':'&v=')+Date.now();
-    const tries=[
-      ()=>getText(url),
-      ()=>getText('https://corsproxy.io/?'+encodeURIComponent(hub)),
-      ()=>getText('https://api.allorigins.win/raw?url='+encodeURIComponent(hub)),
-      ()=>getText('https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(hub))
-    ];
-    for(const t of tries){
-      try{
-        const list=parseHub(await t(),hub);
-        if(list.length>=5){LIVE=true;return list}
-      }catch(e){}
-    }
-  }
-  return FALLBACK;
-}
 
 function sizeF(f){const k=scr.clientWidth/W;f.style.width=W+'px';f.style.height=(scr.clientHeight/k)+'px';f.style.transform='scale('+k+')'}
 function sync(){
@@ -442,12 +442,8 @@ function userAct(){
 // clicks inside a cross-origin page can't be seen directly, but they move focus into the iframe
 addEventListener('blur',()=>{ if(document.activeElement&&document.activeElement.tagName==='IFRAME')userAct() });
 
-// Build all slides from the embedded DATA list in the exact order of hubes.html.
-// Do not fetch the live hub here: its cached/older order would override this list.
+// Construye todas las diapositivas a partir de la lista de arriba.
 S=FALLBACK;
-const hint=document.querySelector('.hint');
-hint.textContent='Cargados '+S.length+' ejemplos en el orden de hubes.html · desliza ⇄ · © 2026 EasyLandX';
-hint.style.animation='none';hint.style.opacity=1;setTimeout(()=>hint.style.opacity=0,6000);
 track.innerHTML='';
 S.forEach(s=>{const d=document.createElement('div'),p=document.createElement('div');d.className='slide';p.className='ph';p.textContent=s.t;d.appendChild(p);track.appendChild(d)});
 // Start on a different randomly selected slide each time the page loads.
