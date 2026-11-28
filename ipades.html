@@ -86,6 +86,23 @@ html.m-phos body .slide::after{content:"";position:absolute;inset:0;background:#
 /* translation button (Spanish version only) */
 #tr{--c:var(--n-cyan)}#tr.alt{--c:var(--solid)}
 @media(max-width:480px){.glass{gap:4px;padding:6px;width:98vw}.b{padding:8px 6px}input{padding:9px 7px}}
+
+/* CTA + share */
+.cta{position:fixed;z-index:19;display:flex;gap:8px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--barh,58px) + 12px);right:max(calc(50% - var(--w)/2 + 14px),calc(env(safe-area-inset-right,0px) + 14px))}
+.cta.hide{display:none}
+#wa{--c:var(--n1)}#share{--c:var(--n-cyan)}
+/* mobile: much bigger buttons (search on its own row, buttons share the row below) */
+@media(max-width:600px){
+  .glass{flex-wrap:wrap;gap:8px;padding:10px;width:min(94vw,500px)}
+  .bar.min{flex-wrap:nowrap;padding:8px}
+  #q{order:-1;flex:1 1 100%;padding:15px 14px;font-size:16px}
+  .glass>.b{flex:1 1 0;min-height:54px;padding:0 4px;font-size:24px;display:flex;align-items:center;justify-content:center}
+  .bar.min #tg{flex:none;min-width:60px}
+  .cta{gap:10px}
+  .cta .b{flex:none;min-height:54px;padding:0 18px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:6px}
+  #share{min-width:58px;padding:0;font-size:22px}
+  .count{font-size:14px;padding:8px 16px}
+}
 </style>
 </head>
 <body>
@@ -104,6 +121,10 @@ html.m-phos body .slide::after{content:"";position:absolute;inset:0;background:#
   <button class="b alt" id="next" aria-label="Sitio siguiente">▶</button>
   <button class="b" id="mode" aria-label="Cambiar color" title="Cambiar color">◐</button>
   <button class="b alt" id="tg" aria-label="Ocultar o mostrar controles">▾</button>
+</div>
+<div class="cta" id="cta">
+  <a class="b" id="wa" href="#" target="_blank" rel="noopener">💬 Quiero una como esta</a>
+  <button class="b" id="share" aria-label="Compartir este sitio" title="Compartir este sitio">📤</button>
 </div>
 <div class="hint">Desliza ⇄ para cambiar de sitio · desliza ↕ para desplazarte · 🌐 activa o desactiva la traducción al español</div>
 
@@ -138,6 +159,31 @@ const $=s=>document.querySelector(s), track=$('#track'), scr=$('#screen'), q=$('
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const FALL='work make give disc parad core swan scou how brai trig change influence social human choice'.split(' ');
 let S=[], cur=0;
+
+// ---- Settings: fill these in ----
+const WA_NUMBER='';   // WhatsApp number, digits only with country code (e.g. 34600123456). Empty = visitor picks the contact.
+const GA_ID='';       // Google Analytics ID (G-XXXXXXXXXX). Empty = tracking off.
+// ---- Usage tracking (Google Analytics, consent mode: no cookies until consent is granted) ----
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('easylandx-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}
+window.easylandxConsent=ok=>{gtag('consent','update',{analytics_storage:ok?'granted':'denied'});try{localStorage.setItem('easylandx-consent',ok?'granted':'denied')}catch(e){}};
+if(GA_ID){
+  const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);document.head.appendChild(g);
+  gtag('js',new Date());gtag('config',GA_ID);
+}
+const nm=()=>(S[cur]?S[cur].t:'').replace(/^[^\p{L}\p{N}]+/u,'');   // page name without its emoji
+const shareUrl=()=>$('#open').href;                                  // same link the ↗ button opens
+function ga(name,extra){
+  if(!GA_ID||!S[cur])return;
+  gtag('event',name,Object.assign({example_name:nm(),example_url:S[cur].u,lang:document.documentElement.lang},extra||{}));
+}
+let vt=null,autoNav=false;
+function waLink(){
+  const u=shareUrl(),m='Hola, vi el sitio «'+nm()+'» en EasyLandX y quiero una página como esta.\n'+u;
+  return 'https://wa.me/'+WA_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent(m);
+}
+function flash(txt){const c=$('#count');c.textContent=txt;c.classList.add('show');clearTimeout(ct);ct=setTimeout(()=>c.classList.remove('show'),1800)}
 
 async function loadList(){
   let list=[];
@@ -181,6 +227,7 @@ function sync(){
 function ui(){
   if(document.activeElement!==q)q.value=S[cur].t; // the search box shows the current page title
   $('#open').href='https://easylandx.github.io/app/ipades.html?open='+encodeURIComponent(S[cur].u.split('/').pop().replace(/\.html$/,''));
+  $('#wa').href=waLink();
 }
 function go(i){
   i=(i+S.length)%S.length;
@@ -190,6 +237,7 @@ function go(i){
   if(far){const sl=track.children[cur];sl.classList.remove('pop');void sl.offsetWidth;sl.classList.add('pop')}
   ui();
   if(chg)showCount();
+  if(chg||vt===null){const au=autoNav;clearTimeout(vt);vt=setTimeout(()=>ga('example_view',{auto:au}),2500)} // counts a view after 2.5 s on screen
 }
 let ct;
 function showCount(){ // small temporary page counter above the search box
@@ -718,7 +766,16 @@ $('#next').onclick=()=>go(cur+1);
 $('#rnd').onclick=rnd;
 $('#tr').onclick=()=>setTr(!T.on);
 ['pointerup','touchend'].forEach(ev=>$('#bar').addEventListener(ev,enterFS,{passive:true})); // touch or swipe the bar -> full screen
-$('#tg').onclick=()=>{const m=$('#bar').classList.toggle('min');$('#tg').textContent=m?'▴':'▾'};
+$('#tg').onclick=()=>{const m=$('#bar').classList.toggle('min');$('#tg').textContent=m?'▴':'▾';$('#cta').classList.toggle('hide',m)};
+$('#open').addEventListener('click',()=>ga('example_open'));
+$('#wa').addEventListener('click',()=>ga('whatsapp_click'));
+$('#share').onclick=async()=>{
+  const u=shareUrl(),d={title:nm()+' · EasyLandX',text:nm(),url:u};
+  ga('example_share',{method:navigator.share?'native':'copy'});
+  if(navigator.share){try{await navigator.share(d)}catch(e){}return}
+  try{await navigator.clipboard.writeText(u);flash('Enlace copiado')}
+  catch(e){window.prompt('Copia el enlace',u)}
+};
 addEventListener('keydown',e=>{
   if(document.activeElement===q)return;
   if(e.key==='ArrowRight')go(cur+1);
@@ -734,6 +791,7 @@ function layout(){ // desktop (mouse + wide window): real desktop layout across 
   track.querySelectorAll('iframe').forEach(sizeF);
 }
 new ResizeObserver(layout).observe(scr);
+new ResizeObserver(()=>document.documentElement.style.setProperty('--barh',$('#bar').offsetHeight+'px')).observe($('#bar')); // keeps the action buttons just above the bar
 addEventListener('resize',layout);
 layout();
 setTr(T.on); // paint the 🌐 button state
@@ -760,7 +818,7 @@ function apStart(){
     if(held||document.hidden||document.activeElement===q||S.length<2)return;
     if(n-lastAct<AP_IDLE)return;          // user touched something recently: stay put
     if(n-lastAdv<AP_EVERY)return;
-    lastAdv=n;go(cur+1);
+    lastAdv=n;autoNav=true;go(cur+1);autoNav=false;
   },500);
 }
 function userAct(){lastAct=Date.now()}
