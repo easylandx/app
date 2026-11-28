@@ -350,6 +350,13 @@ html.m-violet{--bg:#C98CFF; --solid:#F0DDFF; --n1:#F4FF3D; --n-cyan:#00E5FF; --n
 .foot>a[href*="linkedin.com"]{background:#0A66C2}
 .foot>a[href^="mailto:"]{background:#6D4AFF}
 .foot>a[href*="whatsapp.com"],.foot>a[href*="whatsapp.com"]:hover{background:#25D366; color:var(--tx)}
+/* mobile Demos button: always neon yellow */
+@media (max-width:900px){
+  .tabbar .demos,.tabbar .demos:hover,.tabbar .demos:active,.tabbar .demos:focus,.tabbar .demos[aria-selected=true]{background:#FFFF00; color:var(--tx); animation:none}
+  .tabbar .demos{box-shadow:inset 0 0 0 1px var(--tx)}
+  .tabbar .demos[aria-selected=true]{box-shadow:inset 0 0 0 1px var(--tx),inset 0 3px 0 var(--tx)}
+  .tabbar .demos svg{filter:none}
+}
 </style>
 </head>
 <body data-pane="mission">
