@@ -82,9 +82,21 @@ html.m-phos body .slide iframe{-webkit-filter:grayscale(1) contrast(1.1);filter:
 html.m-phos body .slide::after{content:"";position:absolute;inset:0;background:#39FF74;mix-blend-mode:multiply;pointer-events:none;z-index:2}
 
 /* CTA + share */
-.cta{position:fixed;z-index:19;display:flex;gap:8px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px);right:max(calc(50% - var(--w)/2 + 14px),calc(env(safe-area-inset-right,0px) + 14px))}
+.cta{position:fixed;z-index:19;display:flex;gap:8px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--barh,58px) + 12px);right:max(calc(50% - var(--w)/2 + 14px),calc(env(safe-area-inset-right,0px) + 14px))}
 .cta.hide{display:none}
 #wa{--c:var(--n1)}#share{--c:var(--n-cyan)}
+/* mobile: much bigger buttons (search on its own row, buttons share the row below) */
+@media(max-width:600px){
+  .glass{flex-wrap:wrap;gap:8px;padding:10px;width:min(94vw,500px)}
+  .bar.min{flex-wrap:nowrap;padding:8px}
+  #q{order:-1;flex:1 1 100%;padding:15px 14px;font-size:16px}
+  .glass>.b{flex:1 1 0;min-height:54px;padding:0 6px;font-size:24px;display:flex;align-items:center;justify-content:center}
+  .bar.min #tg{flex:none;min-width:60px}
+  .cta{gap:10px}
+  .cta .b{flex:none;min-height:54px;padding:0 18px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:6px}
+  #share{min-width:58px;padding:0;font-size:22px}
+  .count{font-size:14px;padding:8px 16px}
+}
 </style>
 </head>
 <body>
@@ -467,6 +479,7 @@ function layout(){ // desktop (mouse + wide window): real desktop layout; otherw
   track.querySelectorAll('iframe').forEach(sizeF);
 }
 new ResizeObserver(layout).observe(scr);
+new ResizeObserver(()=>document.documentElement.style.setProperty('--barh',$('#bar').offsetHeight+'px')).observe($('#bar')); // keeps the action buttons just above the bar
 addEventListener('resize',layout);
 layout();
 
