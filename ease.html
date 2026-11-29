@@ -79,7 +79,8 @@ h1 em{font-style:normal; font-weight:600; color:var(--a)}
 .tick-track{display:inline-flex; white-space:nowrap; position:absolute; left:0; top:0; line-height:20px; animation:tick 60s linear infinite}
 .tick-track span{padding-right:3.5em}
 @keyframes tick{to{transform:translateX(-50%)}}
-.clock{font-size:12px; color:var(--dim); flex:none; min-width:7.2ch; text-align:right}
+.clock{display:inline-flex; align-items:center; justify-content:flex-end; align-self:stretch; font-size:12px; color:var(--dim); flex:none; min-width:7.2ch; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.clock:hover{color:var(--tx)}
 .mbtn{display:inline-flex; align-items:center; gap:7px; padding:4px 10px; border:.5px solid var(--line); border-radius:99px; background:none; color:var(--tx); font:500 11.5px var(--f); cursor:pointer; flex:none}
 .mbtn:hover{border-color:var(--a)}
 .mbtn svg{width:12px; height:12px}
@@ -258,7 +259,7 @@ body.live .gauge .val{stroke-dasharray:calc(122.52px * var(--fill)) 163.36}
   .col-m>.panel{flex:none; min-height:auto} /* panels keep their content height; the column scrolls instead of squashing them */
   .col{overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
   body[data-pane=mission] .col-m,body[data-pane=display] .col-d,body[data-pane=systems] .col-s{display:flex}
-  .top{gap:8px; padding:0 10px} .top .tick,.top .clock{display:none} .top .brand{margin-right:auto}
+  .top{gap:8px; padding:0 10px} .top .tick{display:none} .top .clock{color:var(--tx); font-weight:600} .top .brand{margin-right:auto}
   .mbtn .ml{display:none}
   .display .screen{min-height:260px}
   .gauges{grid-template-columns:repeat(3,1fr); gap:12px 8px; flex:none}
@@ -277,12 +278,13 @@ body.live .gauge .val{stroke-dasharray:calc(122.52px * var(--fill)) 163.36}
   .demo-hint[hidden]{display:none}
   #pwa-install{bottom:calc(128px + env(safe-area-inset-bottom,0px))} #pwa-tip{bottom:calc(176px + env(safe-area-inset-bottom,0px))}
 }
+@media (max-width:480px){ .top .clock{min-width:0} .clock .sec{display:none} }
 @media (max-width:430px){
   .top{gap:6px; padding:0 8px}
   .top .brand{gap:6px; font-size:14px}
   .top .chip,.top .mbtn{gap:5px; padding:4px 8px}
 }
-@media (max-width:359px){
+@media (max-width:379px){
   .top{gap:4px; padding:0 6px}
   .top .brand span{display:none}
 }
@@ -410,7 +412,7 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
   </a>
   <a class="chip chat" href="https://easylandx.github.io/chatapp/" target="_blank" rel="noopener" aria-label="ChatApp (se abre en una ventana nueva)"><i></i>ChatApp</a>
   <div class="tick" id="tick" aria-hidden="true"><div class="tick-track" id="tick-track"></div></div>
-  <span class="clock" id="clock" aria-hidden="true"></span>
+  <a class="clock" id="clock" href="https://easylandx.github.io/time/" target="_blank" rel="noopener" aria-label="Abrir el reloj TimePro (se abre en una ventana nueva)" title="Abrir el reloj TimePro (se abre en una ventana nueva)"></a>
   <button type="button" class="mbtn" id="relaxBtn" aria-label="Zen" title="Zen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l7-12 4 7 3-4 6 9z" fill="currentColor"/><circle cx="17" cy="6" r="2.2" fill="currentColor"/></svg><span class="ml">Zen</span></button>
   <button type="button" class="mbtn" id="modeBtn" aria-label="Cambiar el color de estado a verde" title="Cambiar el color de estado"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="ml" id="modeLbl">Verde</span></button>
   <a class="mbtn" href="index.html" target="_self" aria-label="English" title="English"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg>EN</a>
@@ -525,7 +527,7 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
 (function(){
   var c=document.getElementById('clock');
   function pad(n){return n<10?'0'+n:n;}
-  function tick(){ var d=new Date(); if(c) c.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); }
+  function tick(){ var d=new Date(); if(c) c.innerHTML=pad(d.getHours())+':'+pad(d.getMinutes())+'<span class="sec">:'+pad(d.getSeconds())+'</span>'; }
   tick(); setInterval(tick,1000);
   requestAnimationFrame(function(){ setTimeout(function(){ document.body.classList.add('live'); },250); });
 

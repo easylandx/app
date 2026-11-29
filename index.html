@@ -80,7 +80,8 @@ h1 em{font-style:normal; font-weight:600; color:var(--a)}
 .tick-track{display:inline-flex; white-space:nowrap; position:absolute; left:0; top:0; line-height:20px; animation:tick 60s linear infinite}
 .tick-track span{padding-right:3.5em}
 @keyframes tick{to{transform:translateX(-50%)}}
-.clock{font-size:12px; color:var(--dim); flex:none; min-width:7.2ch; text-align:right}
+.clock{display:inline-flex; align-items:center; justify-content:flex-end; align-self:stretch; font-size:12px; color:var(--dim); flex:none; min-width:7.2ch; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.clock:hover{color:var(--tx)}
 .mbtn{display:inline-flex; align-items:center; gap:7px; padding:4px 10px; border:.5px solid var(--line); border-radius:99px; background:none; color:var(--tx); font:500 11.5px var(--f); cursor:pointer; flex:none}
 .mbtn:hover{border-color:var(--a)}
 .mbtn svg{width:12px; height:12px}
@@ -248,7 +249,7 @@ body.live .gauge .val{stroke-dasharray:calc(122.52px * var(--fill)) 163.36}
   .col-m .ctas .btn{min-height:42px}
   .col-m .ctas3 .btn{white-space:normal; line-height:1.15}
   body[data-pane=mission] .col-m,body[data-pane=display] .col-d,body[data-pane=systems] .col-s{display:flex}
-  .top{gap:8px; padding:0 10px} .top .tick,.top .clock{display:none} .top .brand{margin-right:auto}
+  .top{gap:8px; padding:0 10px} .top .tick{display:none} .top .clock{color:var(--tx); font-weight:600} .top .brand{margin-right:auto}
   .mbtn .ml{display:none}
   .display .screen{min-height:260px}
   .gauges{grid-template-columns:repeat(3,1fr); gap:12px 8px; flex:none}
@@ -267,12 +268,13 @@ body.live .gauge .val{stroke-dasharray:calc(122.52px * var(--fill)) 163.36}
   .demo-hint[hidden]{display:none}
   #pwa-install{bottom:calc(128px + env(safe-area-inset-bottom,0px))} #pwa-tip{bottom:calc(176px + env(safe-area-inset-bottom,0px))}
 }
+@media (max-width:480px){ .top .clock{min-width:0} .clock .sec{display:none} }
 @media (max-width:430px){
   .top{gap:6px; padding:0 8px}
   .top .brand{gap:6px; font-size:14px}
   .top .chip,.top .mbtn{gap:5px; padding:4px 8px}
 }
-@media (max-width:359px){
+@media (max-width:379px){
   .top{gap:4px; padding:0 6px}
   .top .brand span{display:none}
 }
@@ -414,7 +416,7 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
   </a>
   <a class="chip chat" href="https://easylandx.github.io/chatapp/" target="_blank" rel="noopener" aria-label="ChatApp (opens in a new window)"><i></i>ChatApp</a>
   <div class="tick" id="tick" aria-hidden="true"><div class="tick-track" id="tick-track"></div></div>
-  <span class="clock" id="clock" aria-hidden="true"></span>
+  <a class="clock" id="clock" href="https://easylandx.github.io/time/" target="_blank" rel="noopener" aria-label="Open TimePro clock (opens in a new window)" title="Open TimePro clock (opens in a new window)"></a>
   <button type="button" class="mbtn" id="relaxBtn" aria-label="Zen" title="Zen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l7-12 4 7 3-4 6 9z" fill="currentColor"/><circle cx="17" cy="6" r="2.2" fill="currentColor"/></svg><span class="ml">Zen</span></button>
   <button type="button" class="mbtn" id="modeBtn" aria-label="Switch status color to green" title="Switch status color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="ml" id="modeLbl">Green</span></button>
   <a class="mbtn" href="ease.html" target="_self" aria-label="Español" title="Español"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>ES</a>
@@ -529,7 +531,7 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
 (function(){
   var c=document.getElementById('clock');
   function pad(n){return n<10?'0'+n:n;}
-  function tick(){ var d=new Date(); if(c) c.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); }
+  function tick(){ var d=new Date(); if(c) c.innerHTML=pad(d.getHours())+':'+pad(d.getMinutes())+'<span class="sec">:'+pad(d.getSeconds())+'</span>'; }
   tick(); setInterval(tick,1000);
   requestAnimationFrame(function(){ setTimeout(function(){ document.body.classList.add('live'); },250); });
 
