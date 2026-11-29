@@ -894,33 +894,35 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 </script>
 <style>
 #relaxBtn{background:var(--n-orange)}
-#relax{position:fixed; inset:0; z-index:20000; overflow:hidden; background:linear-gradient(120deg,#FFB86B,#FF7AC6,#7A8CFF,#5BE4FF,#FFB86B); background-size:300% 300%; animation:relaxbg 18s ease-in-out infinite}
+#relax{position:absolute; inset:0; z-index:5; overflow:hidden; background:linear-gradient(120deg,#FFB86B,#FF7AC6,#7A8CFF,#5BE4FF,#FFB86B); background-size:300% 300%; animation:relaxbg 18s ease-in-out infinite}
 @keyframes relaxbg{50%{background-position:100% 50%}}
+#relax[hidden]{display:none}
 #relax .rs{position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 2s ease; will-change:opacity,transform}
 #relax .rs.on{opacity:1}
-#relax-credit{position:absolute; left:max(14px,env(safe-area-inset-left,0px)); bottom:max(14px,env(safe-area-inset-bottom,0px)); max-width:min(70vw,520px); padding:5px 10px; border-radius:99px; background:rgba(255,255,255,.72); color:#031A2E; font:500 11px/1.3 var(--f); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-decoration:none; opacity:0; transition:opacity .8s}
+#relax-credit{position:absolute; left:12px; bottom:58px; max-width:calc(100% - 24px); padding:5px 10px; border-radius:99px; background:rgba(255,255,255,.72); color:#031A2E; font:500 11px/1.3 var(--f); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-decoration:none; opacity:0; transition:opacity .8s}
 #relax-credit.on{opacity:.85}
-#relax-exit{position:absolute; left:50%; bottom:max(18px,env(safe-area-inset-bottom,0px)); transform:translateX(-50%); display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border:1px solid #031A2E; border-radius:99px; background:var(--n1,#FF2BD6); color:#031A2E; font:600 14px var(--f); cursor:pointer; box-shadow:2px 2px 0 #031A2E}
+#relax-exit{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border:1px solid #031A2E; border-radius:99px; background:var(--n1,#FF2BD6); color:#031A2E; font:600 14px var(--f); cursor:pointer; box-shadow:2px 2px 0 #031A2E}
 #relax-exit:hover{box-shadow:4px 4px 0 #031A2E}
-html.relax-on body>:not(#relax) *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){#relax{animation:none}}
-@media (max-width:600px){#relax-credit{bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 52px); left:50%; transform:translateX(-50%); max-width:88vw}}
+@media (max-width:600px){#relax-credit{left:50%; transform:translateX(-50%)}}
 </style>
-<div id="relax" role="dialog" aria-modal="true" hidden>
+<div id="relax" role="region" hidden>
   <div class="rs"></div><div class="rs"></div>
   <a id="relax-credit" target="_blank" rel="noopener"></a>
   <button type="button" id="relax-exit"></button>
 </div>
 <script>
-/* ===== Zen mode: nature slideshow covering the browser window from Wikimedia Commons ===== */
+/* ===== Zen mode: nature slideshow inside the examples screen, from Wikimedia Commons ===== */
 (function(){
   var es=(document.documentElement.lang||'').indexOf('es')===0;
   var L=es?{btn:'Zen',exit:'Salir',t:'Zen'}:{btn:'Zen',exit:'Exit',t:'Zen'};
   var btn=document.getElementById('relaxBtn'), ov=document.getElementById('relax'), ex=document.getElementById('relax-exit'), cr=document.getElementById('relax-credit');
-  if(!btn||!ov) return;
+  var screen=document.getElementById('dscreen');
+  if(!btn||!ov||!screen) return;
+  screen.appendChild(ov);
   var lbl=btn.querySelector('.ml'); if(lbl) lbl.textContent=L.btn;
   btn.title=L.t; btn.setAttribute('aria-label',L.t); ov.setAttribute('aria-label',L.t); ex.textContent='\u2715  '+L.exit;
-  var layers=ov.querySelectorAll('.rs'), cur=0, list=[], idx=0, timer=null, open=false, token=0, inerted=[];
+  var layers=ov.querySelectorAll('.rs'), cur=0, list=[], idx=0, timer=null, open=false, token=0;
   var TERMS=['mountains landscape','forest','lake reflection','waterfall','coast sunset','aurora','valley','glacier','meadow flowers','river canyon','autumn forest','snow mountains'];
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -932,7 +934,7 @@ html.relax-on body>:not(#relax) *{animation-play-state:paused!important}
     var u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch='+encodeURIComponent(q)+
       '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1920&iiextmetadatafilter=Artist|LicenseShortName|ObjectName';
     return fetch(u,{signal:sig}).then(function(r){ return r.json(); }).then(function(d){
-      var out=[], pages=(d&&d.query&&d.query.pages)||{}, portrait=window.innerHeight>window.innerWidth;
+      var out=[], pages=(d&&d.query&&d.query.pages)||{}, portrait=screen.clientHeight>screen.clientWidth;
       Object.keys(pages).forEach(function(k){
         var ii=pages[k].imageinfo&&pages[k].imageinfo[0]; if(!ii||!ii.thumburl||ii.width<1400) return;
         if(!portrait && ii.width/ii.height<1.2) return;
@@ -971,23 +973,29 @@ html.relax-on body>:not(#relax) *{animation-play-state:paused!important}
     },function(){ if(open&&my===token) advance(my); });
   }
 
-  function setInert(on){
-    if(on){ inerted=[]; Array.prototype.forEach.call(document.body.children,function(n){ if(n!==ov&&n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'&&!n.inert){ n.inert=true; inerted.push(n); } }); }
-    else{ inerted.forEach(function(n){ n.inert=false; }); inerted=[]; }
+  /* the web underneath can't be reached by keyboard while Zen covers it */
+  function setInert(on){ Array.prototype.forEach.call(screen.querySelectorAll('iframe'),function(f){ f.inert=on; }); }
+  /* on phones the screen lives in the Demos pane: open it first */
+  function reveal(){
+    var d=document.querySelector('button.demos[data-pane="display"]');
+    if(d&&d.offsetParent&&document.body.getAttribute('data-pane')!=='display') d.click();
+    screen.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
   }
   function start(){
-    if(open) return; open=true; var my=++token; idx=0;
-    ov.hidden=false; document.documentElement.classList.add('relax-on'); setInert(true);
+    if(open) return; reveal(); open=true; var my=++token; idx=0;
+    ov.hidden=false; btn.setAttribute('aria-pressed','true'); setInert(true);
     layers[0].classList.remove('on'); layers[1].classList.remove('on'); cr.classList.remove('on');
     ex.focus({preventScroll:true});
     loadList().then(function(l){ if(!open||my!==token) return; list=l; advance(my); }).catch(function(){});
   }
   function stop(){
     if(!open) return; open=false; token++; clearTimeout(timer);
-    ov.hidden=true; document.documentElement.classList.remove('relax-on'); setInert(false);
+    ov.hidden=true; btn.setAttribute('aria-pressed','false'); setInert(false);
     btn.focus({preventScroll:true});
   }
-  btn.addEventListener('click',start);
+  btn.addEventListener('click',function(){ if(open&&screen.offsetParent) stop(); else if(open) reveal(); else start(); });
+  /* choosing Examples / Frameworks brings the web back */
+  document.addEventListener('click',function(e){ if(open&&e.target.closest&&e.target.closest('[role="tab"][data-frame],[data-demo]')) stop(); });
   ex.addEventListener('click',stop);
   document.addEventListener('keydown',function(e){ if(open&&e.key==='Escape') stop(); });
 })();
