@@ -155,6 +155,9 @@ h1{font-weight:300; font-size:clamp(1.3rem,3.6vh + .5vw,2.5rem); line-height:1.1
 .ctas .tri{grid-column:span 1}
 .ctas3{grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
 .ctas3 .btn{padding-left:6px; padding-right:6px}
+.tool{grid-column:1/-1; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px}
+.tool .toollink{color:var(--dim); font-size:11.5px; text-decoration:underline; text-underline-offset:3px}
+.tool .toollink:hover,.tool .toollink:focus-visible{color:var(--tx)}
 .seq{list-style:none; margin:0; padding:0; display:grid; gap:0; position:relative}
 .seq li{display:grid; grid-template-columns:22px 1fr; gap:10px; padding:clamp(5px,1vh,9px) 0; position:relative}
 .seq li+li{border-top:.5px solid var(--line2)}
@@ -432,6 +435,10 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
         <p class="promo"><span class="ptxt">50% dto. con código <b class="code">EASYX</b>, ya aplicado</span><span class="cur" role="group" aria-label="Moneda"><button type="button" data-cur="usd" aria-pressed="false">USD</button><button type="button" data-cur="eur" aria-pressed="true">EUR</button></span></p>
         <div class="sample wide" id="sample">
           <a class="btn btn-wa" id="sample-wa" href="#" target="_blank" rel="noopener">Recibe una maqueta de cortesía</a>
+        </div>
+        <div class="tool">
+          <a class="toollink" id="tool-owner" href="https://easylandx.github.io/map/?ref=home" target="_blank" rel="noopener">Mira cómo quedaría tu web</a>
+          <a class="toollink" id="tool-sell" href="https://easylandx.github.io/map/vender.html" target="_blank" rel="noopener">Vende webs con EasyLandX</a>
         </div>
         <div class="ctas3">
           <a class="btn btn-demo" data-demo="0" href="https://easylandx.github.io/app/hubes.html">Ver ejemplos</a>
