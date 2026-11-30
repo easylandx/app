@@ -406,7 +406,12 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
 .btn#sample-wa{--c:var(--n-cyan)}
 /* Buy now: Amazon-style yellow */
 .btn.btn-main[data-stripe],.btn.btn-main[data-stripe]:hover,.btn.btn-main[data-stripe]:active{--c:#FFD814; background:#FFD814; color:#0F1111}
+.langflag{display:inline-flex; flex:none; line-height:0; padding:2px; border-radius:4px; background:none; border:0}
+.langflag .flag{width:26px; height:auto; border-radius:3px; box-shadow:0 0 0 1px rgba(0,0,0,.35); transition:transform .15s}
+.langflag:hover .flag,.langflag:focus-visible .flag{transform:scale(1.12)}
+.langflag:focus-visible{outline:2px solid var(--a); outline-offset:2px}
 </style>
+<script>(function(){var K="elx-lang",C="es",O="en",T="index.html";try{var s=localStorage.getItem(K);if(s===O){location.replace(T+location.search+location.hash);return}}catch(e){}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.langflag");if(!a)return;try{localStorage.setItem(K,O)}catch(x){}});})();</script>
 </head>
 <body data-pane="mission">
 
@@ -427,7 +432,7 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
   <a class="clock" id="clock" href="https://easylandx.github.io/time/" target="_blank" rel="noopener" aria-label="Abrir el reloj TimePro (se abre en una ventana nueva)" title="Abrir el reloj TimePro (se abre en una ventana nueva)"></a>
   <button type="button" class="mbtn" id="relaxBtn" aria-label="Zen" title="Zen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l7-12 4 7 3-4 6 9z" fill="currentColor"/><circle cx="17" cy="6" r="2.2" fill="currentColor"/></svg><span class="ml">Zen</span></button>
   <button type="button" class="mbtn" id="modeBtn" aria-label="Cambiar el color de estado a verde" title="Cambiar el color de estado"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="ml" id="modeLbl">Verde</span></button>
-  <a class="mbtn" href="index.html" target="_self" aria-label="English" title="English"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg></a>
+  <a class="langflag" href="index.html" target="_self" aria-label="English" title="English"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg></a>
 </header>
 
 <main class="deck" id="top">
