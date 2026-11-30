@@ -927,6 +927,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 #relax{position:absolute; inset:0; z-index:5; overflow:hidden; background:linear-gradient(120deg,#FFB86B,#FF7AC6,#7A8CFF,#5BE4FF,#FFB86B); background-size:300% 300%; animation:relaxbg 18s ease-in-out infinite}
 @keyframes relaxbg{50%{background-position:100% 50%}}
 #relax[hidden]{display:none}
+#relax{cursor:pointer}
+#relax-credit,#relax-exit{cursor:pointer}
 #relax .rs{position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 2s ease; will-change:opacity,transform}
 #relax .rs.on{opacity:1}
 #relax-credit{position:absolute; left:12px; bottom:58px; max-width:calc(100% - 24px); padding:5px 10px; border-radius:99px; background:rgba(255,255,255,.72); color:#031A2E; font:500 11px/1.3 var(--f); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-decoration:none; opacity:0; transition:opacity .8s}
@@ -1011,11 +1013,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if(d&&d.offsetParent&&document.body.getAttribute('data-pane')!=='display') d.click();
     screen.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
   }
-  function start(){
+  function start(auto){
     if(open) return; reveal(); open=true; var my=++token; idx=0;
     ov.hidden=false; btn.setAttribute('aria-pressed','true'); setInert(true);
     layers[0].classList.remove('on'); layers[1].classList.remove('on'); cr.classList.remove('on');
-    ex.focus({preventScroll:true});
+    if(!auto) ex.focus({preventScroll:true});
     loadList().then(function(l){ if(!open||my!==token) return; list=l; advance(my); }).catch(function(){});
   }
   function stop(){
@@ -1027,7 +1029,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   /* choosing Examples / Frameworks brings the web back */
   document.addEventListener('click',function(e){ if(open&&e.target.closest&&e.target.closest('[role="tab"][data-frame],[data-demo]')) stop(); });
   ex.addEventListener('click',stop);
+  /* click on the picture leaves Zen (the credit link still opens Wikimedia) */
+  ov.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#relax-credit')) return; stop(); });
   document.addEventListener('keydown',function(e){ if(open&&e.key==='Escape') stop(); });
+  /* desktop: start in Zen mode */
+  if(window.matchMedia&&matchMedia('(min-width:901px)').matches) start(true);
 })();
 </script>
 
