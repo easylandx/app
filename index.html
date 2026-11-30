@@ -438,36 +438,19 @@ h1{font-size:clamp(1.4rem,min(7vw,3.6vh + .5vw),2.5rem)}
 }
 @media (prefers-reduced-motion:reduce){.zf{animation:none}}
 html.m-phos body .zf{-webkit-filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3.5); filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3.5)}
-
-/* ---------- opening curtain: translucent red, fully opens ---------- */
-.elx-opening-curtain{
-  position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden;
-}
-.elx-opening-curtain::before,
-.elx-opening-curtain::after{
-  content:"";position:absolute;top:0;bottom:0;width:50%;
-  background:repeating-linear-gradient(
-    90deg,
-    rgba(179,18,45,.78) 0 26px,
-    rgba(143,14,36,.66) 26px 34px
-  );
-  opacity:1;
-  animation:elx-curtain-open 2.2s .3s cubic-bezier(.7,0,.2,1) forwards;
-}
-.elx-opening-curtain::before{left:0;transform-origin:left center}
-.elx-opening-curtain::after{right:0;transform-origin:right center}
-@keyframes elx-curtain-open{to{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){
-  .elx-opening-curtain{display:none}
-  .elx-opening-curtain::before,.elx-opening-curtain::after{animation:none}
-}
-
+/* opening curtain */
+.elx-curtain{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden;animation:elxGone 0s 2.7s forwards}
+.elx-curtain i{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#B3122D 0 26px,#8f0e24 26px 34px);animation:elxOpen 2.2s .3s cubic-bezier(.7,0,.2,1) forwards;will-change:transform}
+.elx-curtain i.l{left:0;transform-origin:left;box-shadow:6px 0 18px rgba(0,0,0,.25)}
+.elx-curtain i.r{right:0;transform-origin:right;box-shadow:-6px 0 18px rgba(0,0,0,.25)}
+@keyframes elxOpen{to{transform:scaleX(0)}}
+@keyframes elxGone{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.elx-curtain{display:none}}
 </style>
 <script>(function(){var K="elx-lang",C="en",O="es",T="ease.html";try{var s=localStorage.getItem(K);if(s===O){location.replace(T+location.search+location.hash);return}}catch(e){}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.langflag");if(!a)return;try{localStorage.setItem(K,O)}catch(x){}});})();</script>
 </head>
 <body data-pane="mission">
-<div class="elx-opening-curtain" aria-hidden="true"></div>
-
+<div class="elx-curtain" aria-hidden="true"><i class="l"></i><i class="r"></i></div>
 
 <div class="paid" id="paid-banner" role="status" aria-live="polite" hidden>
   <svg class="paid-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
