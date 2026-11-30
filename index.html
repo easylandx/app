@@ -1031,5 +1031,48 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 })();
 </script>
 
+<script>
+/**
+ * EasyLandX Zero-Bloat Analytics Tracker (Google Sheet via Apps Script)
+ */
+(function() {
+  var ANALYTICS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw8RtigsFpBs1b34gb0TmWGxggp2sPjD33Nj2hY8N0drYTdSdt5I6OKCwJB_O0y729xjQ/exec';
+
+  function trackEvent(metric, target) {
+    if (!ANALYTICS_ENDPOINT) return;
+    try {
+      fetch(ANALYTICS_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          metric: metric,
+          target: target,
+          page: window.location.pathname || 'index.html',
+          timestamp: new Date().toISOString()
+        })
+      }).catch(function() {});
+    } catch (err) {}
+  }
+
+  // 1. Registro automático de apertura de página
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', function() { trackEvent('page_view', 'load'); });
+  } else {
+    trackEvent('page_view', 'load');
+  }
+
+  // 2. Registro automático de clics en CTAs, botones y enlaces
+  document.addEventListener('click', function(e) {
+    var el = e.target.closest && e.target.closest('[data-track], a, button, .btn');
+    if (!el) return;
+    var metric = el.getAttribute('data-metric') || (el.tagName === 'A' ? 'link_click' : 'cta_click');
+    var target = el.getAttribute('data-track') || (el.textContent || '').trim().substring(0, 35) || el.id || el.getAttribute('aria-label') || 'unknown_target';
+    trackEvent(metric, target);
+  });
+})();
+</script>
+
 </body>
 </html>
