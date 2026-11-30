@@ -79,9 +79,6 @@ h1 em{font-style:normal; font-weight:600; color:var(--a)}
 .chip.chat i{background:var(--ok); box-shadow:0 0 8px var(--ok)}
 @keyframes pulse{50%{opacity:.35}}
 .tick{flex:1; min-width:0; overflow:hidden; height:20px; position:relative; color:var(--a); font-weight:600; font-size:12px; letter-spacing:.01em; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.tick-track{display:inline-flex; white-space:nowrap; position:absolute; left:0; top:0; line-height:20px; animation:tick 60s linear infinite}
-.tick-track span{padding-right:3.5em}
-@keyframes tick{to{transform:translateX(-50%)}}
 .clock{display:inline-flex; align-items:center; justify-content:flex-end; align-self:stretch; font-size:12px; color:var(--dim); flex:none; min-width:7.2ch; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
 .clock:hover{color:var(--tx)}
 .mbtn{display:inline-flex; align-items:center; gap:7px; padding:4px 10px; border:.5px solid var(--line); border-radius:99px; background:none; color:var(--tx); font:500 11.5px var(--f); cursor:pointer; flex:none}
@@ -154,7 +151,6 @@ h1 em{font-style:normal; font-weight:600; color:var(--a)}
 /* mission */
 .mission{flex:1; justify-content:center; display:flex; flex-direction:column; gap:clamp(8px,1.6vh,16px)}
 h1{font-weight:300; font-size:clamp(1.3rem,3.6vh + .5vw,2.5rem); line-height:1.12; letter-spacing:-.02em; text-shadow:none}
-.tagline{color:var(--a); font-weight:500; font-size:clamp(12px,1.9vh,14.5px)}
 .lede{color:var(--dim); max-width:46ch}
 .ctas{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .ctas .wide{grid-column:1/-1}
@@ -310,7 +306,7 @@ body.live .gauge .val{stroke-dasharray:calc(122.52px * var(--fill)) 163.36}
 @media (prefers-reduced-motion:reduce){
   .tabbar .demos{animation:none}
   .demo-hint{animation:none}
-  .tick-track,.chip i,.screen::after{animation:none}
+  .chip i,.screen::after{animation:none}
   .gauge .val{transition:none}
 }
 
@@ -410,6 +406,22 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
 .langflag .flag{width:26px; height:auto; border-radius:3px; box-shadow:0 0 0 1px rgba(0,0,0,.35); transition:transform .15s}
 .langflag:hover .flag,.langflag:focus-visible .flag{transform:scale(1.12)}
 .langflag:focus-visible{outline:2px solid var(--a); outline-offset:2px}
+/* ---------- móvil: ajustes de ancho, alto y modo app ---------- */
+h1{font-size:clamp(1.4rem,min(7vw,3.6vh + .5vw),2.5rem)}
+.foot>a[href*="wa.me"],.foot>a[href*="wa.me"]:hover{background:#25D366; color:var(--tx)}
+@media (max-width:900px){
+  body{padding-bottom:0}
+  .tabbar{padding-bottom:env(safe-area-inset-bottom,0px)}
+  .col-m>.mission{flex:1 0 auto}
+}
+@media (max-width:480px){
+  .offer-c{display:none}
+  .ctas3 .btn{font-size:11.5px}
+}
+@media (max-width:900px) and (max-height:820px){.col-m .lede{display:none}}
+@supports (-webkit-touch-callout:none){
+  @media (display-mode:standalone){ html,body{height:100vh} }
+}
 </style>
 <script>(function(){var K="elx-lang",C="es",O="en",T="index.html";try{var s=localStorage.getItem(K);if(s===O){location.replace(T+location.search+location.hash);return}}catch(e){}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.langflag");if(!a)return;try{localStorage.setItem(K,O)}catch(x){}});})();</script>
 </head>
@@ -442,7 +454,6 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
     <div class="panel mission appsec-wrap">
       <div class="offer" role="note" aria-label="Página web + app: 50% de descuento con el código EASYX"><span class="offer-t"><span class="dot"></span>Página web + app</span><span class="offer-d"><b>50%</b> DTO.</span><span class="offer-c">CÓDIGO <b>EASYX</b></span></div>
       <h1 id="hero-title"></h1>
-      <p class="tagline">Tu propia app, en el bolsillo de tus clientes.</p>
       <p class="lede m">EasyLandX crea tu página web y una app móvil a medida, juntas: un solo pack para negocios, con un mensaje claro y un clic seguro.</p>
       <div class="ctas">
         <a class="btn btn-main wide" data-stripe href="https://buy.stripe.com/28E7sK3I3ad186WcQo0Jq06?prefilled_promo_code=easyx" target="_blank" rel="noopener">Comprar ahora</a>
@@ -452,7 +463,7 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
         </div>
         <div class="ctas3">
           <a class="btn btn-demo" data-demo="0" href="https://easylandx.github.io/app/hubes.html">Ver ejemplos</a>
-          <a class="btn btn-proof" data-demo="1" href="https://easylandx.github.io/all">Resultados reales</a>
+          <a class="btn btn-proof" data-demo="1" href="https://easylandx.github.io/all">Resultados</a>
           <button type="button" class="btn" id="share-btn" aria-label="Compartir EasyLandX con un amigo por WhatsApp">Compartir</button>
         </div>
       </div>
@@ -607,13 +618,14 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
 
   // long sentences: shrink the headline until the left column fits without scrolling
   function fitTitle() {
-    if (!el || !base) return;
-    if (window.matchMedia && window.matchMedia("(max-width:900px)").matches) { el.style.fontSize = ""; return; } /* mobile: column scrolls, no need to shrink */
+    if (!el) return;
     var col = document.querySelector(".col-m");
     el.style.fontSize = "";
-    var size = base, n = 0;
-    while (col && col.scrollHeight > col.clientHeight + 1 && size > 15 && n++ < 14) {
-      size *= 0.93; el.style.fontSize = size.toFixed(1) + "px";
+    var min = window.matchMedia && window.matchMedia("(max-width:900px)").matches ? 20 : 15;
+    var size = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    while (col && col.clientHeight && col.scrollHeight > col.clientHeight + 1 && size > min && n++ < 14) {
+      size = Math.max(min, size * 0.93);
+      el.style.fontSize = size.toFixed(1) + "px";
     }
   }
 
@@ -655,43 +667,6 @@ html.m-phos body .screen::after{display:block; content:""; position:absolute; in
     "/gviz/tq?tqx=out:json;responseHandler:__loadRandomHeroTitle&headers=0&range=" + encodeURIComponent(RANGE);
   script.onerror = showFallback;
   document.head.appendChild(script);
-})();
-</script>
-
-<script>
-/* ===== Ticker: sentences from the shared sheet, shown in the status bar ===== */
-(function(){
-  var SHEET_ID="1G9qq7BncidZFFEv-T9jjg0MUyER1EaVYvNQ0_iVO0y8", RANGE="A11:A200", MAX_ITEMS=12, PX_PER_SEC=60;
-  var tick=document.getElementById('tick'), track=document.getElementById('tick-track');
-  if(!tick||!track) return;
-  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-  function half(items){ var h=document.createElement('span'); h.style.display='inline-flex'; items.forEach(function(t){ var s=document.createElement('span'); s.textContent=t; h.appendChild(s); }); return h; }
-  function build(items){
-    if(!items.length) return;
-    track.textContent='';
-    var first=half(items); track.appendChild(first);
-    var guard=0;
-    while(first.offsetWidth<tick.offsetWidth && guard++<20){ items.forEach(function(t){ var s=document.createElement('span'); s.textContent=t; first.appendChild(s); }); }
-    track.appendChild(first.cloneNode(true));
-    track.style.animationDuration=Math.max(20,Math.round(first.offsetWidth/PX_PER_SEC))+'s';
-  }
-  var done=false;
-  function fallback(){ if(done) return; done=true; build(["Aclara tu mensaje. Facilita el siguiente paso."]); }
-  var to=setTimeout(fallback,6000);
-  window.__loadStripeSentences=function(res){
-    try{
-      var rows=res&&res.table&&res.table.rows?res.table.rows:[], list=[];
-      for(var i=0;i<rows.length;i++){
-        var cells=rows[i]&&rows[i].c?rows[i].c:[], v=cells[0]&&cells[0].v!=null?String(cells[0].v).trim():'';
-        v=v.replace(/\*/g,'');
-        if(v&&/[A-Za-zÀ-ÿ]/.test(v)&&v.length>8&&list.indexOf(v)===-1) list.push(v);
-      }
-      if(list.length){ clearTimeout(to); done=true; build(shuffle(list).slice(0,MAX_ITEMS)); } else fallback();
-    }catch(e){ fallback(); }
-  };
-  var s=document.createElement('script');
-  s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json;responseHandler:__loadStripeSentences&headers=0&range="+encodeURIComponent(RANGE);
-  s.onerror=fallback; document.head.appendChild(s);
 })();
 </script>
 
