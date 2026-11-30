@@ -418,7 +418,6 @@ h1{font-size:clamp(1.4rem,min(7vw,3.6vh + .5vw),2.5rem)}
   .offer-c{display:none}
   .ctas3 .btn{font-size:11.5px}
 }
-@media (max-width:900px) and (max-height:820px){.col-m .lede{display:none}}
 @supports (-webkit-touch-callout:none){
   @media (display-mode:standalone){ html,body{height:100vh} }
 }
@@ -482,7 +481,7 @@ h1{font-size:clamp(1.4rem,min(7vw,3.6vh + .5vw),2.5rem)}
         <a class="openfull seeall" href="https://easylandx.github.io/app/hubes.html" target="_blank" rel="noopener">Todos →</a>
       </div>
       <div class="screen" id="dscreen">
-        <iframe id="f0" data-vw="1024" src="https://easylandx.github.io/app/hubipades.html" title="Ejemplos de negocios EasyLandX" allow="fullscreen"></iframe>
+        <iframe id="f0" data-vw="1024" data-src="https://easylandx.github.io/app/hubipades.html" title="Ejemplos de negocios EasyLandX" allow="fullscreen"></iframe>
         <iframe id="f1" data-vw="1280" data-src="https://easylandx.github.io/app/ipades.html?desk=1" title="Modelos de EasyLandX" allow="fullscreen" hidden></iframe>
       </div>
       <p class="dcap" id="dcap" hidden></p>
@@ -569,6 +568,23 @@ h1{font-size:clamp(1.4rem,min(7vw,3.6vh + .5vw),2.5rem)}
     window.dispatchEvent(new Event('resize'));
   });
 
+  // swipe lateral entre Misión y Demos (solo móvil; sobre la web incrustada no actúa, para no estorbar su scroll)
+  var deck=document.getElementById('top'), mqS=window.matchMedia?window.matchMedia('(max-width:900px)'):null, sx=0, sy=0, st=0, track=false;
+  if(deck && bar && mqS){
+    deck.addEventListener('touchstart',function(e){
+      var z=document.getElementById('relax');
+      track = mqS.matches && e.touches.length===1 && !(z && !z.hidden);
+      if(!track) return; sx=e.touches[0].clientX; sy=e.touches[0].clientY; st=Date.now();
+    },{passive:true});
+    deck.addEventListener('touchend',function(e){
+      if(!track) return; track=false;
+      var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+      if(Date.now()-st>700 || Math.abs(dx)<60 || Math.abs(dx)<Math.abs(dy)*1.5) return;
+      var pane=document.body.getAttribute('data-pane'), to=(dx<0 && pane==='mission')?'display':(dx>0 && pane==='display')?'mission':'';
+      var b=to && bar.querySelector('button[data-pane="'+to+'"]'); if(b) b.click();
+    },{passive:true});
+  }
+
 })();
 </script>
 
@@ -585,6 +601,7 @@ h1{font-size:clamp(1.4rem,min(7vw,3.6vh + .5vw),2.5rem)}
     var w=scr.clientWidth,h=scr.clientHeight; if(!w||!h) return;
     frames.forEach(function(fr){
       if(fr.hidden) return;
+      if(fr.getAttribute('data-src') && !fr.getAttribute('src')) fr.setAttribute('src',fr.getAttribute('data-src')); /* carga diferida: solo cuando el panel se ve */
       var VW=parseInt(fr.getAttribute('data-vw'),10)||1280, k=Math.min(1,w/VW);
       fr.style.width=Math.ceil(w/k)+'px'; fr.style.height=Math.ceil(h/k)+'px'; fr.style.transform=k<1?'scale('+k.toFixed(5)+')':'none';
     });
@@ -825,7 +842,7 @@ h1{font-size:clamp(1.4rem,min(7vw,3.6vh + .5vw),2.5rem)}
     usd:'https://buy.stripe.com/14A14m0vRdpdaf42bK0Jq07?prefilled_promo_code=easyx',
     eur:'https://buy.stripe.com/28E7sK3I3ad186WcQo0Jq06?prefilled_promo_code=easyx'
   };
-  var K='elx-cur', cur='';
+  var K='elx-cur', TTL=7*24*3600*1000, cur='';
   function guess(){
     var tz='', lang='';
     try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
@@ -842,11 +859,12 @@ h1{font-size:clamp(1.4rem,min(7vw,3.6vh + .5vw),2.5rem)}
     document.querySelectorAll('a[data-stripe]').forEach(function(a){ a.href=LINKS[cur]; });
     document.querySelectorAll('.cur button').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-cur')===cur?'true':'false'); });
   }
-  var saved=''; try{ saved=localStorage.getItem(K)||''; }catch(e){}
-  apply(saved==='usd'||saved==='eur' ? saved : guess());
+  /* la elección del selector se recuerda 7 días; el valor antiguo (sin fecha) se ignora */
+  function saved(){ try{ var o=JSON.parse(localStorage.getItem(K)||'null'); if(o&&(o.c==='usd'||o.c==='eur')&&o.t&&Date.now()-o.t<TTL) return o.c; }catch(e){} return ''; }
+  apply(saved()||guess());
   document.addEventListener('click',function(e){
     var b=e.target.closest && e.target.closest('.cur button'); if(!b) return;
-    apply(b.getAttribute('data-cur')); try{ localStorage.setItem(K,cur); }catch(_){}
+    apply(b.getAttribute('data-cur')); try{ localStorage.setItem(K,JSON.stringify({c:cur,t:Date.now()})); }catch(_){}
   });
 })();
 </script>
