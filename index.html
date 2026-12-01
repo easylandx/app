@@ -438,37 +438,10 @@ h1{font-size:clamp(1.4rem,min(7vw,3.6vh + .5vw),2.5rem)}
 }
 @media (prefers-reduced-motion:reduce){.zf{animation:none}}
 html.m-phos body .zf{-webkit-filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3.5); filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3.5)}
-
-/* ---------- opening curtain: translucent red, fully opens ---------- */
-.elx-opening-curtain{
-  position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden;
-}
-.elx-opening-curtain::before,
-.elx-opening-curtain::after{
-  content:"";position:absolute;top:0;bottom:0;width:50%;
-  /* Follows the active EasyLandX palette (shared preference: easylandx-hud). */
-  background:repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb,var(--bg) 78%,transparent) 0 26px,
-    color-mix(in srgb,color-mix(in srgb,var(--bg) 72%,var(--tx) 28%) 78%,transparent) 26px 34px
-  );
-  opacity:1;
-  animation:elx-curtain-open 2.2s .3s cubic-bezier(.7,0,.2,1) forwards;
-}
-.elx-opening-curtain::before{left:0;transform-origin:left center}
-.elx-opening-curtain::after{right:0;transform-origin:right center}
-@keyframes elx-curtain-open{to{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){
-  .elx-opening-curtain{display:none}
-  .elx-opening-curtain::before,.elx-opening-curtain::after{animation:none}
-}
-
 </style>
 <script>(function(){var K="elx-lang",C="en",O="es",T="ease.html";try{var s=localStorage.getItem(K);if(s===O){location.replace(T+location.search+location.hash);return}}catch(e){}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.langflag");if(!a)return;try{localStorage.setItem(K,O)}catch(x){}});})();</script>
 </head>
 <body data-pane="mission">
-<div class="elx-opening-curtain" aria-hidden="true"></div>
-
 
 <div class="paid" id="paid-banner" role="status" aria-live="polite" hidden>
   <svg class="paid-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
