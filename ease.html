@@ -110,6 +110,22 @@ h1 em{font-style:normal; font-weight:600; color:var(--a)}
 .offer-c b{color:var(--a); font-size:12px; font-weight:600; letter-spacing:.12em}
 @media (prefers-reduced-motion:reduce){.offer::after{animation:none; display:none}}
 
+/* ---------- Rubi mini banner (above the offer banner) ---------- */
+.rubi{display:block; width:100%; margin:0 0 clamp(6px,1.2vh,10px); border-radius:6px; line-height:0; box-shadow:0 0 0 .5px rgba(3,26,46,.35),0 6px 18px -10px rgba(3,26,46,.6); transition:transform .18s ease,box-shadow .18s ease}
+.rubi:hover,.rubi:focus-visible{transform:translateY(-2px); box-shadow:0 0 0 .5px rgba(3,26,46,.5),0 10px 22px -10px rgba(3,26,46,.7)}
+.rubi svg{display:block; width:100%; height:auto; border-radius:6px}
+.rubi text{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-weight:700; fill:#0b1a2e}
+.rb-earL{transform-origin:215px 255px; animation:rbEarL 5s ease-in-out infinite}
+.rb-earR{transform-origin:365px 255px; animation:rbEarR 6s ease-in-out 1.3s infinite}
+.rb-tail{transform-origin:425px 580px; animation:rbTail 3.2s ease-in-out infinite}
+.rb-eye{transform-box:fill-box; transform-origin:center; animation:rbBlink 4.6s ease-in-out infinite}
+@keyframes rbEarL{0%,80%,100%{transform:rotate(0)} 86%{transform:rotate(-7deg)} 92%{transform:rotate(2deg)}}
+@keyframes rbEarR{0%,78%,100%{transform:rotate(0)} 84%{transform:rotate(7deg)} 90%{transform:rotate(-2deg)}}
+@keyframes rbTail{0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(7deg)}}
+@keyframes rbBlink{0%,90%,100%{transform:scaleY(1)} 93%{transform:scaleY(.08)} 96%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.rb-earL,.rb-earR,.rb-tail,.rb-eye{animation:none}}
+
+
 /* left column: panels keep their content height, so the banner is never squashed or cropped */
 .col-m>.panel{flex-shrink:0; min-height:auto}
 .col-m>.mission{justify-content:safe center}
@@ -466,6 +482,39 @@ html.m-phos body .zf{-webkit-filter:grayscale(1) sepia(1) hue-rotate(70deg) satu
   <!-- LEFT: mission -->
   <section class="col col-m" aria-label="EasyLandX">
     <div class="panel mission appsec-wrap">
+      <a class="rubi" href="https://easylandx.github.io/app/rubi.html" target="_blank" rel="noopener" aria-label="Soy Rubi. Ideas para tu negocio">
+        <svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" focusable="false">
+          <defs><radialGradient id="rbBg" cx="40%" cy="42%" r="65%"><stop offset="0" stop-color="#fbffa6"/><stop offset=".45" stop-color="#f8ff6a"/><stop offset="1" stop-color="#f3ff3a"/></radialGradient></defs>
+          <rect width="1200" height="630" fill="url(#rbBg)"/>
+          <g class="rb-tail" fill="none" stroke-linecap="round">
+            <path d="M425 578C508 572 522 482 470 436" stroke="#f0a55c" stroke-width="38"/>
+            <path d="M462 428L479 444" stroke="#c87a35" stroke-width="38"/>
+          </g>
+          <path d="M149 599A141 113 0 0 1 431 599Z" fill="#00e5ff"/>
+          <rect x="257" y="425" width="66" height="60" fill="#f0a55c"/>
+          <path d="M247 492Q290 522 333 492" fill="none" stroke="#0b1a2e" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="290" cy="515" r="15" fill="#ffd23f" stroke="#0b1a2e" stroke-width="5"/>
+          <path d="M283 515H297" stroke="#0b1a2e" stroke-width="4" stroke-linecap="round"/>
+          <g class="rb-earL"><polygon points="165,130 169,300 268,208" fill="#f0a55c"/><polygon points="184,166 233,197 200,240" fill="#ff2bd6"/></g>
+          <g class="rb-earR"><polygon points="416,130 412,300 312,208" fill="#f0a55c"/><polygon points="396,166 347,197 380,240" fill="#ff2bd6"/></g>
+          <circle cx="290" cy="310" r="122" fill="#f0a55c"/>
+          <g stroke="#c87a35" stroke-width="11" stroke-linecap="round"><path d="M259 205L265 232"/><path d="M290 199V232"/><path d="M321 205L315 232"/></g>
+          <circle cx="213" cy="362" r="20" fill="#f79a86" opacity=".85"/><circle cx="366" cy="362" r="20" fill="#f79a86" opacity=".85"/>
+          <ellipse cx="290" cy="388" rx="64" ry="44" fill="#ffe5cc"/>
+          <g class="rb-eye"><circle cx="238" cy="316" r="22" fill="#b6f21a"/><ellipse cx="238" cy="317" rx="6" ry="18" fill="#2b1206"/><circle cx="245" cy="306" r="4" fill="#fff"/></g>
+          <g class="rb-eye"><circle cx="342" cy="316" r="22" fill="#b6f21a"/><ellipse cx="342" cy="317" rx="6" ry="18" fill="#2b1206"/><circle cx="349" cy="306" r="4" fill="#fff"/></g>
+          <polygon points="272,353 308,353 290,373" fill="#ff4fb5" stroke="#c2185b" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M290 373V392" stroke="#8a4b22" stroke-width="4" stroke-linecap="round"/>
+          <g stroke="#5b5f4d" stroke-width="3.5" stroke-linecap="round"><path d="M135 352L222 372"/><path d="M130 390L220 388"/><path d="M144 430L226 401"/><path d="M446 352L358 372"/><path d="M451 390L360 388"/><path d="M437 430L354 401"/></g>
+          <text x="585" y="220" font-size="66" font-weight="800">Soy Rubi.</text>
+          <text x="585" y="292" font-size="66" font-weight="800">I'm Rubi.</text>
+          <text x="585" y="349" font-size="35">Ideas para tu negocio</text>
+          <text x="585" y="392" font-size="35">Ideas for your business</text>
+          <rect x="592" y="414" width="228" height="78" fill="#0b1a2e"/>
+          <rect x="586" y="408" width="226" height="76" fill="#ff2bd6" stroke="#0b1a2e" stroke-width="3"/>
+          <text x="699" y="457" font-size="31" text-anchor="middle">EasyLandX</text>
+        </svg>
+      </a>
       <div class="offer" role="note" aria-label="Página web + app: 50% de descuento con el código EASYX"><span class="offer-t"><span class="dot"></span>Página web + app</span><span class="offer-d"><b>50%</b> DTO.</span><span class="offer-c">CÓDIGO <b>EASYX</b></span></div>
       <h1 id="hero-title"></h1>
       <p class="lede m">EasyLandX crea tu página web y una app móvil a medida, juntas: un solo pack para negocios, con un mensaje claro y un clic seguro.</p>
