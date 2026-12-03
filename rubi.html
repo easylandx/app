@@ -77,7 +77,9 @@ button:hover,.a:hover{filter:saturate(1.15) brightness(1.06);transform:translate
 .bot{background:rgba(255,255,255,.55);border:.5px solid var(--line);align-self:flex-start}
 .me{background:var(--gr);border:1px solid var(--tx);box-shadow:2px 2px 0 var(--tx);align-self:flex-end}
 .cd{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.cd .ic{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--tx);border-radius:3px;background:var(--cy);font-size:1.05rem;box-shadow:2px 2px 0 var(--tx)}
-#ch{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:80px;flex:none;padding:6px max(16px,env(safe-area-inset-left,0px)) 8px;max-width:760px;width:100%;margin:0 auto}
+#chw{display:flex;gap:8px;align-items:stretch;flex:none;padding:6px max(16px,env(safe-area-inset-left,0px)) 8px;max-width:760px;width:100%;margin:0 auto}
+#ch{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:80px;flex:1;min-width:0}
+#bEj{--c:#F5FF00;background:#F5FF00;color:#000;flex:none;align-self:stretch;min-width:84px;max-width:96px;padding:6px 8px;font-size:12px;overflow-wrap:anywhere}
 #ch button{white-space:nowrap;font-size:11.5px;flex:1 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;border-radius:0;padding:8px 10px}
 form{display:flex;gap:8px;padding:8px max(16px,env(safe-area-inset-left,0px)) 12px;max-width:760px;width:100%;margin:0 auto;border-top:.5px solid var(--line)}
 input{flex:1;min-width:0;font:500 16px var(--f);padding:8px 12px;border-radius:3px;border:1px solid var(--tx);background:rgba(255,255,255,.6);color:var(--tx)}input::placeholder{color:var(--dim);opacity:.8}
@@ -184,7 +186,7 @@ html.m-phos body input::placeholder{color:#2BD962!important}
 <p id="sub"></p></div>
 <div id="log" aria-live="polite"></div>
 
-<div id="ch"></div>
+<div id="chw"><button type="button" id="bEj">Ejemplos</button><div id="ch"></div></div>
 <form id="f"><input id="q" autocomplete="off"><button class="gold" id="sd">➤</button><button type="button" id="bS" class="gold"></button><button type="button" id="bX" aria-pressed="false">x1</button><button type="button" id="bE"></button></form>
 <footer class="foot">
   <a class="ic" aria-label="Instagram" title="Instagram" href="https://www.instagram.com/easylandx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
@@ -246,7 +248,7 @@ if(id==='bW'){gaEv('share',{method:'whatsapp',content_type:'landi',cta_location:
 if(id==='bL'){setTimeout(function(){gaEv('language_change',{lang:lg()})},0);return}
 if(id==='bV'){gaEv('voice_toggle');return}
 if(id==='bS'){gaEv('auto_toggle');return}
-if(id==='bE'){gaEv('open_examples');return}
+if(id==='bE'||id==='bEj'){gaEv('open_examples');return}
 if(id==='sdg-open'){gaEv('sdg_open');return}
 if(el.closest('.cd')&&href){gaEv('example_click',{cta_location:'chat',business:bz,category:ct})}
 });
@@ -502,8 +504,8 @@ m.append(p,g);$("log").appendChild(m);pinned=m;toEnd()}
 function showCats(){menu(L=="es"?"Elige una categoría:":"Choose a category:",SHOW.map(i=>CAT[i]).map(c=>[exName(c)+" ("+c[3]+")","var(--cy)",()=>showList(c)]))}
 function showList(c){add(exName(c),"me");menu(L=="es"?"Elige un ejemplo:":"Choose an example:",[...c.items.map(b=>[b[0]+" "+bn(b),"var(--gr)",()=>showEx(b)]),[L=="es"?"← Categorías":"← Categories","var(--n1)",showCats]],true)}
 async function showEx(b){const my=++loopId;hush();busy=true;lastB=b;add(bn(b),"me");const t=lineFor(b);add(t,"bot",bBtns(b));await say(t);if(my!==loopId)return;busy=false;if(auto)setTimeout(()=>{if(my===loopId)run()},2500)}
-$("bE").onclick=()=>{if(pinned){pinned.remove();pinned=null;toEnd()}else showCats()};
-function ui(){$("bE").textContent="📂";$("bE").title=L=="es"?"Ejemplos":"Examples";$("bE").setAttribute("aria-label",$("bE").title);$("bW").title=L=="es"?"Compartir Rubi por WhatsApp":"Share Rubi on WhatsApp";$("bW").setAttribute("aria-label",$("bW").title);const u=U[L];$("q").placeholder=u.ph;$("bS").textContent=auto?u.stop:u.go;$("bS").classList.toggle("grn",!auto);$("sub").textContent=u.sub;flagBtn($("bL"));$("bV").textContent=vOn?"🔊":"🔇";$("bV").classList.toggle("grn",vOn);$("bV").classList.toggle("fu",!vOn);document.documentElement.lang=L;window.i18n&&i18n();chips()}
+$("bEj").onclick=$("bE").onclick=()=>{if(pinned){pinned.remove();pinned=null;toEnd()}else showCats()};
+function ui(){$("bEj").textContent=L=="es"?"Ejemplos":"Examples";$("bE").textContent="📂";$("bE").title=L=="es"?"Ejemplos":"Examples";$("bE").setAttribute("aria-label",$("bE").title);$("bW").title=L=="es"?"Compartir Rubi por WhatsApp":"Share Rubi on WhatsApp";$("bW").setAttribute("aria-label",$("bW").title);const u=U[L];$("q").placeholder=u.ph;$("bS").textContent=auto?u.stop:u.go;$("bS").classList.toggle("grn",!auto);$("sub").textContent=u.sub;flagBtn($("bL"));$("bV").textContent=vOn?"🔊":"🔇";$("bV").classList.toggle("grn",vOn);$("bV").classList.toggle("fu",!vOn);document.documentElement.lang=L;window.i18n&&i18n();chips()}
 ui();
 async function start(){busy=true;await new Promise(r=>{let n=0;const w=()=>{pickVoice();if(voice||n++>10)r();else setTimeout(w,120)};w()});const t=L=="es"?"¡Hola! Soy Rubi. Si tienes alguna pregunta, escríbela.":"Hello! I'm Rubi. If you have a question, just type it.";add(t,"bot",[{t:U[L].off,h:SITE,g:1}]);await say(t);busy=false;if(auto)run()}
 ["pointerdown","keydown","touchstart","wheel"].forEach(ev=>document.addEventListener(ev,()=>{if(blocked&&vOn){blocked=false;$("sub").textContent=U[L].sub;loopId++;hush();pickVoice();busy=false;if(auto)run()}},{passive:true}));
