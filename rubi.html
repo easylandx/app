@@ -657,7 +657,7 @@ const FAST=mob?1.2:2;$("bX").onclick=()=>{speed=speed==1?FAST:1;$("bX").setAttri
 $("bV").onclick=()=>{vOn=!vOn;if(!vOn)hush();ui()};const RUBI="https://easylandx.github.io/app/rubi.html";$("bW").onclick=()=>{const t=(L=="es"?"¡Mira esto! Rubi te enseña ideas y ejemplos de Web & Apps para cada negocio: ":"Check this out! Rubi shows you website ideas and examples for every kind of business: ")+RUBI;window.open((mob?"https://wa.me/?text=":"https://web.whatsapp.com/send?text=")+encodeURIComponent(t),"_blank","noopener")};
 $("bL").onclick=()=>{if(!$("ov").hidden){L=L=="es"?"en":"es";pickVoice();ui();ovUi();return}const resumeMic=micActive;if(resumeMic)micPauseListening();L=L=="es"?"en":"es";loopId++;hush();pickVoice();ui();const t=L=="es"?"¡Perfecto, sigo en español!":"Perfect, switching to English!";add(t,"bot");busy=true;say(t).then(()=>{busy=false;if(resumeMic)micResumeAfterReply();if(auto)run()})};
 $("f").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(!q)return;$("q").value="";resizeCompose();ask(q)};
-$("q").addEventListener("input",resizeCompose);$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("f").requestSubmit()}});
+$("q").addEventListener("input",resizeCompose);$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$("f").requestSubmit()}});
 function ovUi(){$("ovt").textContent=U[L].ov;$("go").textContent=U[L].st}
 $("go").onclick=()=>{if("speechSynthesis" in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(" "))}$("ov").hidden=true;start()};
 mouth(0);ovUi();
