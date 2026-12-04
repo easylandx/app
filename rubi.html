@@ -91,6 +91,8 @@ button,.a,.cd .ic,#ch button,.btns button,#ov #go{border-radius:0}
 .btns{gap:10px}.btns button{min-width:58px;height:44px;padding:6px 12px;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
 form #bS{flex:none;white-space:nowrap}
 form #bX{flex:none;padding:6px 10px}
+form #bMode{flex:none;padding:6px 9px;font-size:11px;white-space:nowrap}
+form #bMode[aria-pressed="true"]{background:#25D366;color:#07130c}
 form #bX[aria-pressed="true"]{background:#2bff88}
 .flag{display:block;width:36px;height:24px;overflow:hidden;border:1px solid var(--tx)}
 #ovL{padding:10px 14px}
@@ -188,7 +190,7 @@ html.m-phos body input::placeholder{color:#2BD962!important}
 <div id="log" aria-live="polite"></div>
 
 <div id="chw"><button type="button" id="bEj">Ejemplos</button><div id="ch"></div></div>
-<form id="f"><input id="q" autocomplete="off"><button class="gold" id="sd">➤</button><button type="button" id="bS" class="gold"></button><button type="button" id="bX" aria-pressed="false">x1</button><button type="button" id="bE"></button></form>
+<form id="f"><input id="q" autocomplete="off"><button class="gold" id="sd">➤</button><button type="button" id="bS" class="gold"></button><button type="button" id="bX" aria-pressed="false">x1</button><button type="button" id="bMode" aria-pressed="true">Chat</button><button type="button" id="bE"></button></form>
 <footer class="foot">
   <a class="ic" aria-label="Instagram" title="Instagram" href="https://www.instagram.com/easylandx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
   <a class="ic" aria-label="X" title="X" href="https://x.com/easylandx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
@@ -502,12 +504,12 @@ else{if(!order.length){order=B.map((_,i)=>i).sort(()=>Math.random()-.5)}const b=
 if(my!==loopId)return;add(t,"bot",btns);await say(t)}
 async function run(){const my=++loopId;while(auto&&!busy&&my===loopId){await autoLine(my);if(my!==loopId)break;await sleep(3200)}}
 function find(q){const w=norm(q).split(/[^a-z]+/).filter(x=>x.length>3&&!/^(hola|quiero|tengo|para|como|cuanto|pagina|negocio|clientes|precio|price|about|have|need|want|with|that|this|ejemplo|example|web)/.test(x));let best=null,bs=0;B.forEach(b=>{const nm=norm(b[2]+" "+b[4]);let s=0;const nw=nm.split(/[^a-z]+/);w.forEach(x=>{if(/^dentista/.test(x))x="dentales";if(!nm.includes(x.slice(0,5)))return;let m=0;nw.forEach(y=>{let i=0;while(i<x.length&&x[i]===y[i])i++;m=Math.max(m,i)});s+=10+m});if(s>bs){bs=s;best=b}});return best}
-async function ask(q,topic){gaEv("chat_question",{source:topic!==undefined?"chip":"typed",lang:L});if(topic===16){showCats();return}loopId++;hush();busy=true;add(q,"me");const direct=topic!==undefined,n=norm(q),b=direct?null:find(q);let t="",btns=null;
+async function ask(q,topic){gaEv("chat_question",{source:topic!==undefined?"chip":"typed",lang:L});if(topic===16){showCats();return}loopId++;hush();if(micActive&&micIsChat())micPauseListening();busy=true;add(q,"me");const direct=topic!==undefined,n=norm(q),b=direct?null:find(q);let t="",btns=null;
 const ar=direct?null:matchArg(q)||(NOI.test(n)?ofk("n"):YESI.test(n)?ofk("y"):null);
 if(ar){t=ar.r[L=="es"?0:1];btns=[{t:U[L].wa,h:wa(waM()),g:1}];if(ar.k=="n")btns.push({t:U[L].off,h:SITE})}
 else for(const k of (direct?[KB[topic]]:KB)){if(direct||k[0].test(n)){t=pick(k[1][L]);if(k[1].link)btns=[{t:U[L].off,h:SITE,g:1}];if(k[1].wa)btns=[{t:U[L].wa,h:wa(waM()),g:1}];if(k[1].many){B.slice().sort(()=>Math.random()-.5).slice(0,4).forEach(x=>add(bn(x),"bot",bBtns(x)))}break}}
 if(b){lastB=b;const extra=L=="es"?"Para eso tengo un ejemplo precioso: "+bn(b)+".":"I have a lovely example for that: "+bn(b)+".";t=t?t+" "+extra:extra;btns=bBtns(b)}
-if(!t)t=pick(FB[L]);await sleep(500);add(t,"bot",btns);await say(t);busy=false;if(auto)setTimeout(run,2500)}
+if(!t)t=pick(FB[L]);await sleep(500);add(t,"bot",btns);await say(t);busy=false;if(micActive&&micIsChat())micResumeAfterReply();if(auto)setTimeout(run,2500)}
 const FL={en:'<svg class="flag" viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/></svg>',es:'<svg class="flag" viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#AA151B" d="M0 0h60v40H0z"/><path fill="#F1BF00" d="M0 10h60v20H0z"/></svg>'};
 function flagBtn(b){const to=L=="es"?"en":"es",name=to=="en"?"English":"Español";b.innerHTML=FL[to];b.title=name;b.setAttribute("aria-label",name)}
 const CAT=[["🌿","Naturaleza y Aire Libre","Nature & Outdoors",8],["🧠","Mente y Sanación","Mind & Healing",7],["🎒","Preparación","Preparedness",11],["🧘","Bienestar y Fitness","Wellness & Fitness",5],["🎨","Creativos y Artesanos","Creatives & Makers",7],["💄","Belleza","Beauty",6],["🍞","Comida y Bebida","Food & Drink",6],["🎵","Música y Eventos","Music & Events",7],["💼","Profesionales y Formación","Professionals & Training",7],["🐾","Mascotas y Cuidado Animal","Pets & Animal Care",2],["🏠","Hogar, Reformas y Mantenimiento","Home, Renovation & Maintenance",8],["📍","Servicios Locales, Salud y Movilidad","Local Services, Health & Mobility",7],["🛍️","Tiendas y Comercio","Shops & Retail",7],["🎡","Ocio y Familia","Leisure & Family",6]];
@@ -520,36 +522,40 @@ items.forEach(([text,color,fn])=>{const b=document.createElement("button");b.typ
 m.append(p,g);$("log").appendChild(m);pinned=m;toEnd()}
 function showCats(){menu(L=="es"?"Elige una categoría:":"Choose a category:",SHOW.map(i=>CAT[i]).map(c=>[exName(c)+" ("+c[3]+")","var(--cy)",()=>showList(c)]))}
 function showList(c){add(exName(c),"me");menu(L=="es"?"Elige un ejemplo:":"Choose an example:",[...c.items.map(b=>[b[0]+" "+bn(b),"var(--gr)",()=>showEx(b)]),[L=="es"?"← Categorías":"← Categories","var(--n1)",showCats]],true)}
-async function showEx(b){const my=++loopId;hush();busy=true;lastB=b;add(bn(b),"me");const t=lineFor(b);add(t,"bot",bBtns(b));await say(t);if(my!==loopId)return;busy=false;if(auto)setTimeout(()=>{if(my===loopId)run()},2500)}
+async function showEx(b){const my=++loopId;hush();if(micActive&&micIsChat())micPauseListening();busy=true;lastB=b;add(bn(b),"me");const t=lineFor(b);add(t,"bot",bBtns(b));await say(t);if(my!==loopId)return;busy=false;if(micActive&&micIsChat())micResumeAfterReply();if(auto)setTimeout(()=>{if(my===loopId)run()},2500)}
 function micSvg(){return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="display:block"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,wanted=false,tm=null;
-function micMsg(m){const q=$("q");q.placeholder=m;setTimeout(()=>{if(!wanted)q.placeholder=U[L].ph},3500)}
-function micOff(){wanted=false;clearTimeout(tm);if(rec){try{rec.stop()}catch(x){}}$("bE").classList.remove("rec");$("q").placeholder=U[L].ph}
-function micArm(){clearTimeout(tm);tm=setTimeout(micOff,8000)}
-function micGo(){
-const q=$("q");let txt="",sent=false;
-rec=new SR();rec.lang=L=="es"?"es-ES":"en-US";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
-const send=()=>{if(sent)return;const t=txt.trim();if(!t)return;sent=true;q.value="";micArm();ask(t)};
-rec.onstart=()=>{$("bE").classList.add("rec");q.placeholder=L=="es"?"Escuchando…":"Listening…"};
-rec.onresult=e=>{micArm();txt="";let fin=false;for(let i=0;i<e.results.length;i++){txt+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=true}q.value=txt;if(fin)send()};
-rec.onerror=e=>{if(e.error=="not-allowed"||e.error=="service-not-allowed"){micOff();micMsg(L=="es"?"Permite el micrófono para dictar":"Allow the microphone to dictate")}};
-rec.onend=()=>{send();if(wanted){try{micGo()}catch(x){micOff()}}else if(!sent)q.value=""};
-rec.start();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,micActive=false,micToken=0,micSilence=null,micRestart=null,micText="",micMode="conversation",micFinishing=false,micFailures=0;
+const micIsChat=()=>micMode==="conversation";
+function micStatus(msg){const q=$("q");q.placeholder=msg;}
+function micClearTimers(){clearTimeout(micSilence);clearTimeout(micRestart);micSilence=micRestart=null}
+function micPaint(){const b=$("bE"),m=$("bMode");b.classList.toggle("rec",micActive);m.textContent=micIsChat()?(L==="es"?"Conversar":"Chat"):(L==="es"?"Dictar":"Dictate");m.setAttribute("aria-pressed",String(micIsChat()));b.title=micActive?(L==="es"?"Detener micrófono":"Stop microphone"):(micIsChat()?(L==="es"?"Hablar con Rubi":"Talk to Rubi"):(L==="es"?"Dictar texto":"Dictate text"));b.setAttribute("aria-label",b.title);}
+function micStop(clearText=false){micActive=false;micToken++;micClearTimers();micFinishing=false;const old=rec;rec=null;if(old){old.onend=null;try{old.stop()}catch(e){}}micPaint();$("q").placeholder=U[L].ph;if(clearText)micText="";}
+function micPauseListening(){micClearTimers();const old=rec;rec=null;if(old){old.onend=null;try{old.stop()}catch(e){}}micFinishing=true;}
+function micResumeAfterReply(){if(!micActive||!micIsChat())return;micFinishing=false;micText="";micRestart=setTimeout(()=>{if(micActive&&micIsChat())micStartRecognition(micToken)},350);}
+function micSendConversation(text,token){if(!micActive||token!==micToken||micFinishing)return;micFinishing=true;micClearTimers();const old=rec;rec=null;if(old){old.onend=null;try{old.stop()}catch(e){}}micStatus(L==="es"?"Rubi está pensando…":"Rubi is thinking…");ask(text).catch(()=>{});}
+function micFinishDictation(text,token){if(token!==micToken||!micActive)return;micStop();if(text){$("q").value=text;$("q").focus();}else micStatus(L==="es"?"No he oído nada. Inténtalo otra vez.":"I didn't catch that. Try again.");}
+function micStartRecognition(token){if(!micActive||token!==micToken||rec)return;if(busy&&micIsChat()){micRestart=setTimeout(()=>micStartRecognition(token),300);return;}
+ let instance;try{instance=new SR()}catch(e){micStop();micStatus(L==="es"?"No se pudo iniciar el micrófono":"Could not start the microphone");return}
+ rec=instance;let localText="";instance.lang=L==="es"?"es-ES":"en-US";instance.interimResults=true;instance.continuous=true;instance.maxAlternatives=1;
+ instance.onstart=()=>{if(token!==micToken)return;micFailures=0;micPaint();micStatus(L==="es"?(micIsChat()?"Te escucho…":"Dictando…"):(micIsChat()?"Listening…":"Dictating…"));};
+ instance.onresult=e=>{if(token!==micToken||!micActive)return;let parts=[];for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r&&r[0]&&r[0].transcript)parts.push(r[0].transcript)}localText=parts.join(" ").replace(/\s+/g," ").trim();micText=localText;if(!micIsChat())$("q").value=localText;if(localText){micClearTimers();micSilence=setTimeout(()=>{if(token!==micToken||!micActive)return;const spoken=localText.trim();if(!spoken)return;if(micIsChat())micSendConversation(spoken,token);else micFinishDictation(spoken,token)},1000)}};
+ instance.onerror=e=>{if(token!==micToken)return;const err=e&&e.error;if(err==="not-allowed"||err==="service-not-allowed"){micStop();micStatus(L==="es"?"Permite el acceso al micrófono en el navegador":"Allow microphone access in your browser");return}if(err==="audio-capture"){micStop();micStatus(L==="es"?"No encuentro un micrófono disponible":"No microphone was found");return}if(err==="network"){micFailures++;micStatus(L==="es"?"Problema de conexión de voz":"Voice connection problem");if(micFailures>=4){micStop();micStatus(L==="es"?"No se pudo mantener la conexión de voz. Vuelve a intentarlo.":"Voice connection failed. Please try again.");}}}
+ instance.onend=()=>{if(token!==micToken)return;if(rec===instance)rec=null;if(!micActive)return;const spoken=localText.trim();if(spoken&&!micFinishing){micClearTimers();micSilence=setTimeout(()=>{if(token!==micToken||!micActive)return;if(micIsChat())micSendConversation(spoken,token);else micFinishDictation(spoken,token)},1000);return}if(micIsChat()&&!micFinishing){micStatus(L==="es"?"Te escucho…":"Listening…");micRestart=setTimeout(()=>micStartRecognition(token),450)}else if(!micIsChat()){micStop();}}
+ try{instance.start()}catch(e){if(token===micToken){rec=null;if(micIsChat()){micRestart=setTimeout(()=>micStartRecognition(token),700)}else micStop()}}
 }
-$("bE").onclick=()=>{
-if(!SR){micMsg(L=="es"?"Tu navegador no admite dictado por voz":"Your browser doesn't support voice dictation");return}
-if(wanted){micOff();return}
-wanted=true;micArm();try{micGo()}catch(x){micOff()}
-};
+function micActivate(){if(!SR){micStatus(L==="es"?"Este navegador no admite reconocimiento de voz":"This browser does not support speech recognition");return}micStop();micActive=true;micFinishing=false;micText="";const token=micToken;micClearTimers();if(micIsChat()){auto=false;loopId++;hush();ui();micStatus(L==="es"?"Conectando el micrófono…":"Connecting microphone…")}micPaint();micStartRecognition(token);}
+$("bE").onclick=()=>{if(micActive){micStop();return}micActivate()};
+$("bMode").onclick=()=>{const wasActive=micActive;if(wasActive)micStop();micMode=micIsChat()?"dictation":"conversation";micPaint();if(wasActive)micActivate();else micStatus(L==="es"?(micIsChat()?"Modo conversación":"Modo dictado"):(micIsChat()?"Conversation mode":"Dictation mode"));};
 $("bEj").onclick=()=>{if(pinned){pinned.remove();pinned=null;toEnd()}else showCats()};
-function ui(){$("bEj").textContent=L=="es"?"Ejemplos":"Examples";$("bE").innerHTML=micSvg();$("bE").title=L=="es"?"Hablar para escribir":"Speak to type";$("bE").setAttribute("aria-label",$("bE").title);$("bW").title=L=="es"?"Compartir Rubi por WhatsApp":"Share Rubi on WhatsApp";$("bW").setAttribute("aria-label",$("bW").title);const u=U[L];$("q").placeholder=u.ph;$("bS").textContent=auto?u.stop:u.go;$("bS").classList.toggle("grn",!auto);$("sub").textContent=u.sub;flagBtn($("bL"));$("bV").textContent=vOn?"🔊":"🔇";$("bV").classList.toggle("grn",vOn);$("bV").classList.toggle("fu",!vOn);document.documentElement.lang=L;window.i18n&&i18n();chips()}
+function ui(){$("bEj").textContent=L=="es"?"Ejemplos":"Examples";$("bE").innerHTML=micSvg();$("bE").title=L=="es"?"Hablar para escribir":"Speak to type";$("bE").setAttribute("aria-label",$("bE").title);$("bW").title=L=="es"?"Compartir Rubi por WhatsApp":"Share Rubi on WhatsApp";$("bW").setAttribute("aria-label",$("bW").title);const u=U[L];$("q").placeholder=u.ph;$("bS").textContent=auto?u.stop:u.go;$("bS").classList.toggle("grn",!auto);$("sub").textContent=u.sub;flagBtn($("bL"));$("bV").textContent=vOn?"🔊":"🔇";$("bV").classList.toggle("grn",vOn);$("bV").classList.toggle("fu",!vOn);document.documentElement.lang=L;window.i18n&&i18n();chips();micPaint()}
 ui();
 async function start(){busy=true;await new Promise(r=>{let n=0;const w=()=>{pickVoice();if(voice||n++>10)r();else setTimeout(w,120)};w()});const t=L=="es"?"¡Hola! Soy Rubi. Si tienes alguna pregunta, escríbela.":"Hello! I'm Rubi. If you have a question, just type it.";add(t,"bot",[{t:U[L].off,h:SITE,g:1}]);await say(t);busy=false;if(auto)run()}
 ["pointerdown","keydown","touchstart","wheel"].forEach(ev=>document.addEventListener(ev,()=>{if(blocked&&vOn){blocked=false;$("sub").textContent=U[L].sub;loopId++;hush();pickVoice();busy=false;if(auto)run()}},{passive:true}));
 $("bS").onclick=()=>{auto=!auto;loopId++;if(auto){if(!busy)run()}else hush();ui()};
 const FAST=mob?1.2:2;$("bX").onclick=()=>{speed=speed==1?FAST:1;$("bX").setAttribute("aria-pressed",speed!=1);$("bX").textContent=speed==1?"x1":"x2"};
 $("bV").onclick=()=>{vOn=!vOn;if(!vOn)hush();ui()};const RUBI="https://easylandx.github.io/app/rubi.html";$("bW").onclick=()=>{const t=(L=="es"?"¡Mira esto! Rubi te enseña ideas y ejemplos de Web & Apps para cada negocio: ":"Check this out! Rubi shows you website ideas and examples for every kind of business: ")+RUBI;window.open((mob?"https://wa.me/?text=":"https://web.whatsapp.com/send?text=")+encodeURIComponent(t),"_blank","noopener")};
-$("bL").onclick=()=>{if(!$("ov").hidden){L=L=="es"?"en":"es";pickVoice();ui();ovUi();return}L=L=="es"?"en":"es";loopId++;hush();pickVoice();ui();const t=L=="es"?"¡Perfecto, sigo en español!":"Perfect, switching to English!";add(t,"bot");busy=true;say(t).then(()=>{busy=false;if(auto)run()})};
+$("bL").onclick=()=>{if(!$("ov").hidden){L=L=="es"?"en":"es";pickVoice();ui();ovUi();return}const resumeMic=micActive;if(resumeMic)micPauseListening();L=L=="es"?"en":"es";loopId++;hush();pickVoice();ui();const t=L=="es"?"¡Perfecto, sigo en español!":"Perfect, switching to English!";add(t,"bot");busy=true;say(t).then(()=>{busy=false;if(resumeMic)micResumeAfterReply();if(auto)run()})};
 $("f").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(!q)return;$("q").value="";ask(q)};
 function ovUi(){$("ovt").textContent=U[L].ov;$("go").textContent=U[L].st}
 $("go").onclick=()=>{if("speechSynthesis" in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(" "))}$("ov").hidden=true;start()};
