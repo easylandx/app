@@ -471,7 +471,7 @@ toEnd()}
 addEventListener("resize",chips);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const bn=b=>L=="es"?b[4]:b[2],bu=b=>SITE+(L=="es"?b[3]:b[1]);
+const bn=b=>L=="es"?b[4]:b[2],HUBS={escape:1,kidsparty:1,bowling:1,karting:1,boardgames:1,climbing:1},bu=b=>HUBS[b[1].split("/").pop().replace(/\.html$/,"")]?SITE+"app/"+(L=="es"?"hubes":"hub")+".html":SITE+(L=="es"?b[3]:b[1]);
 const mob=/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
 const slug=b=>b[1].split("/").pop().replace(/\.html$/,""),catSlug=ci=>CAT[ci][2].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const wa=t=>{return(mob?"https://wa.me/"+NUM+"?":"https://web.whatsapp.com/send?phone="+NUM+"&")+"text="+encodeURIComponent(t)};
