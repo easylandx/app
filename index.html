@@ -169,13 +169,6 @@ h1 em{font-style:normal; font-weight:600; color:var(--a)}
 .mission{flex:1; justify-content:center; display:flex; flex-direction:column; gap:clamp(8px,1.6vh,16px)}
 h1{font-weight:300; font-size:clamp(1.3rem,3.6vh + .5vw,2.5rem); line-height:1.12; letter-spacing:-.02em; text-shadow:none}
 .lede{color:var(--dim); max-width:46ch}
-
-/* ===== Ask Rubi teaser ===== */
-.ask-rubi{display:flex; gap:8px; align-items:stretch; margin:0; padding:0}
-.ask-rubi input{flex:1; min-width:0; padding:10px 12px; font:500 16px/1.2 var(--f); color:var(--tx); background:rgba(3,26,46,.04); border:.5px solid var(--line); border-radius:3px; outline:0}
-.ask-rubi input::placeholder{color:var(--tx); opacity:.55}
-.ask-rubi input:focus{border-color:var(--a); box-shadow:0 0 18px -6px var(--a)}
-.ask-rubi .btn{flex:none; white-space:nowrap}
 .ctas{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .ctas .wide{grid-column:1/-1}
 .ctas .tri{grid-column:span 1}
@@ -533,10 +526,6 @@ html.m-phos body .zf{-webkit-filter:grayscale(1) sepia(1) hue-rotate(70deg) satu
         <div class="sample wide" id="sample">
           <a class="btn btn-wa" id="sample-wa" href="#" target="_blank" rel="noopener">Get a courtesy sample</a>
         </div>
-        <form class="ask-rubi wide" id="askRubi" autocomplete="off">
-          <input id="askRubiIn" type="text" maxlength="80" placeholder="Your business, e.g. toy shop in Madrid" aria-label="Your business">
-          <button type="submit" class="btn btn-demo" id="askRubiBtn">Ask Rubi</button>
-        </form>
         <div class="ctas3">
           <a class="btn btn-demo" data-demo="0" href="https://easylandx.github.io/app/hub.html">See examples</a>
           <a class="btn btn-proof" data-demo="1" href="https://easylandx.github.io/all">Results</a>
@@ -1197,24 +1186,5 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 })();
 </script>
 
-<script>
-/* ===== Ask Rubi teaser: sends the business to rubi.html?q= ===== */
-(function(){
-  var f=document.getElementById("askRubi"); if(!f) return;
-  var es=(document.documentElement.lang||"").toLowerCase().indexOf("es")===0, lang=es?"es":"en";
-  var inp=document.getElementById("askRubiIn"), btn=document.getElementById("askRubiBtn");
-  if(es){
-    inp.placeholder="Tu negocio, p. ej. juguetería en Madrid"; inp.setAttribute("aria-label","Tu negocio");
-    btn.textContent="Preguntar a Rubi";
-  }
-  f.addEventListener("submit",function(e){
-    e.preventDefault();
-    var q=inp.value.replace(/[\u0000-\u001f\u007f<>]/g," ").replace(/\s+/g," ").trim().slice(0,80);
-    if(!q){inp.focus();return}
-    try{ if(window.gtag) gtag("event","ask_rubi",{lang:lang}); }catch(x){}
-    location.href="https://easylandx.github.io/app/rubi.html?lang="+lang+"&q="+encodeURIComponent(q);
-  });
-})();
-</script>
 </body>
 </html>
