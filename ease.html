@@ -114,6 +114,13 @@ h1 em{font-style:normal; font-weight:600; color:var(--a)}
 .rubi{display:block; width:100%; margin:0 0 clamp(6px,1.2vh,10px); border-radius:6px; line-height:0; box-shadow:0 0 0 .5px rgba(3,26,46,.35),0 6px 18px -10px rgba(3,26,46,.6); transition:transform .18s ease,box-shadow .18s ease}
 .rubi:hover,.rubi:focus-visible{transform:translateY(-2px); box-shadow:0 0 0 .5px rgba(3,26,46,.5),0 10px 22px -10px rgba(3,26,46,.7)}
 .rubi svg{display:block; width:100%; height:auto; border-radius:6px}
+.rubi-rot{display:block; width:100%; margin:0 0 clamp(6px,1.2vh,10px); border-radius:6px; overflow:hidden; box-shadow:0 0 0 .5px rgba(3,26,46,.35),0 6px 18px -10px rgba(3,26,46,.6)}
+.rubi-track{display:flex; width:100%; will-change:transform}
+.rubi-track.slide{transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.rubi-rot .rubi{flex:0 0 100%; width:100%; margin:0; box-shadow:none; transform:none}
+.rubi-rot .rubi:hover,.rubi-rot .rubi:focus-visible{transform:none; box-shadow:none}
+.rubi img{display:block; width:100%; height:auto; border-radius:6px}
+@media (prefers-reduced-motion:reduce){.rubi-track.slide{transition:none}}
 .rb-earL{transform-box:view-box; transform-origin:232px 222px; animation:rbEarL 5s ease-in-out infinite}
 .rb-earR{transform-box:view-box; transform-origin:428px 222px; animation:rbEarR 6s ease-in-out 1.3s infinite}
 .rb-tail{transform-box:view-box; transform-origin:455px 505px; animation:rbTail 3.2s ease-in-out infinite}
@@ -131,6 +138,26 @@ h1 em{font-style:normal; font-weight:600; color:var(--a)}
 @keyframes rbBreath{0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.025)}}
 @keyframes rbHead{0%,100%{transform:rotate(0)} 35%{transform:rotate(-1.6deg)} 70%{transform:rotate(1.6deg)}}
 @media (prefers-reduced-motion:reduce){.rb-earL,.rb-earR,.rb-tail,.rb-eye,.rb-whL,.rb-whR,.rb-body,.rb-head{animation:none}}
+/* Mia & Missi: same part-by-part rig as Rubi (ears, blink, whiskers, breathing, head sway) + bell / book */
+.mi-earL{transform-box:view-box; transform-origin:215px 205px; animation:rbEarL 5.6s ease-in-out .8s infinite}
+.mi-earR{transform-box:view-box; transform-origin:445px 205px; animation:rbEarR 6.4s ease-in-out 2.1s infinite}
+.mi-eye{transform-box:fill-box; transform-origin:center; animation:rbBlink 5.2s ease-in-out .9s infinite}
+.mi-whL{transform-box:view-box; transform-origin:220px 358px; animation:rbWhL 4.4s ease-in-out 1.4s infinite}
+.mi-whR{transform-box:view-box; transform-origin:440px 358px; animation:rbWhR 4.4s ease-in-out 1.4s infinite}
+.mi-body{transform-box:view-box; transform-origin:330px 545px; animation:rbBreath 3.9s ease-in-out .4s infinite}
+.mi-head{transform-box:view-box; transform-origin:330px 440px; animation:rbHead 7.6s ease-in-out .3s infinite}
+.mi-bell{transform-box:view-box; transform-origin:330px 451px; animation:catSwing 3.9s ease-in-out infinite}
+.ms-earL{transform-box:view-box; transform-origin:232px 218px; animation:rbEarL 6s ease-in-out 1.6s infinite}
+.ms-earR{transform-box:view-box; transform-origin:428px 218px; animation:rbEarR 5.2s ease-in-out .5s infinite}
+.ms-eye{transform-box:fill-box; transform-origin:center; animation:rbBlink 4.9s ease-in-out 2.2s infinite}
+.ms-whL{transform-box:view-box; transform-origin:238px 365px; animation:rbWhL 4.2s ease-in-out .2s infinite}
+.ms-whR{transform-box:view-box; transform-origin:422px 365px; animation:rbWhR 4.2s ease-in-out .2s infinite}
+.ms-body{transform-box:view-box; transform-origin:330px 545px; animation:rbBreath 4.2s ease-in-out 1.1s infinite}
+.ms-head{transform-box:view-box; transform-origin:330px 430px; animation:rbHead 8s ease-in-out 1.7s infinite}
+.ms-book{transform-box:view-box; transform-origin:427px 520px; animation:catBook 4.2s ease-in-out 1.1s infinite}
+@keyframes catSwing{0%,100%{transform:rotate(0)} 25%{transform:rotate(7deg)} 75%{transform:rotate(-7deg)}}
+@keyframes catBook{0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-3px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.mi-earL,.mi-earR,.mi-eye,.mi-whL,.mi-whR,.mi-body,.mi-head,.mi-bell,.ms-earL,.ms-earR,.ms-eye,.ms-whL,.ms-whR,.ms-body,.ms-head,.ms-book{animation:none}}
 
 
 /* left column: panels keep their content height, so the banner is never squashed or cropped */
@@ -489,6 +516,7 @@ html.m-phos body .zf{-webkit-filter:grayscale(1) sepia(1) hue-rotate(70deg) satu
   <!-- LEFT: mission -->
   <section class="col col-m" aria-label="EasyLandX">
     <div class="panel mission appsec-wrap">
+      <div class="rubi-rot" id="rubiRot"><div class="rubi-track" id="rubiTrack">
       <a class="rubi" href="https://easylandx.github.io/rubi/" target="_blank" rel="noopener" aria-label="Rubi">
         <svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" focusable="false">
           <defs>
@@ -524,6 +552,85 @@ html.m-phos body .zf{-webkit-filter:grayscale(1) sepia(1) hue-rotate(70deg) satu
           <g fill="#322010" transform="translate(640 377) scale(.083 -.083)"><path transform="translate(0 0)" d="M1087 729Q1176 716 1237.0 670.0Q1298 624 1343 537L1561 121H1714V0H1223L985 451Q916 591 867.5 629.5Q819 668 733 668H672V121H864V0H96V121H287V1372H96V1493H948Q1208 1493 1349.5 1388.5Q1491 1284 1491 1092Q1491 936 1390.5 845.5Q1290 755 1087 729ZM672 788H803Q943 788 1018.5 864.0Q1094 940 1094 1081Q1094 1222 1018.5 1297.0Q943 1372 803 1372H672Z"/> <path transform="translate(1702 0)" d="M1268 1063V121H1419V0H913V150Q850 55 768.0 13.0Q686 -29 561 -29Q382 -29 290.5 76.5Q199 182 199 387V942H47V1063H553V442Q553 244 586.0 190.5Q619 137 707 137Q814 137 863.5 216.0Q913 295 913 467V942H784V1063Z"/> <path transform="translate(3191 0)" d="M199 121V1436H47V1556H553V928Q598 1011 674.0 1051.5Q750 1092 862 1092Q1089 1092 1219.5 942.5Q1350 793 1350 532Q1350 271 1219.5 121.0Q1089 -29 862 -29Q750 -29 674.0 11.5Q598 52 553 135V0H47V121ZM553 479Q553 293 600.5 210.0Q648 127 754 127Q863 127 907.5 215.0Q952 303 952 532Q952 761 907.5 848.5Q863 936 754 936Q648 936 600.5 853.0Q553 770 553 584Z"/> <path transform="translate(4623 0)" d="M188 1364Q188 1445 244.0 1500.5Q300 1556 381 1556Q460 1556 515.5 1500.5Q571 1445 571 1364Q571 1285 515.5 1229.5Q460 1174 381 1174Q300 1174 244.0 1229.0Q188 1284 188 1364ZM575 121H727V0H70V121H221V942H70V1063H575Z"/></g>
         </svg>
       </a>
+      <a class="rubi" href="https://easylandx.github.io/mia/" target="_blank" rel="noopener" aria-label="Mia">
+        <svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" focusable="false">
+<defs>
+<clipPath id="miClip"><rect width="1200" height="545"/></clipPath>
+<clipPath id="miHead"><ellipse cx="330" cy="298" rx="178" ry="163"/></clipPath>
+</defs>
+<rect width="1200" height="630" fill="#e9f1f8"/>
+<circle cx="330" cy="315" r="230" fill="#d7ebf6"/>
+<g clip-path="url(#miClip)">
+<g class="mi-body">
+<path d="M170 545C178 480 245 440 330 440C415 440 482 480 490 545Z" fill="#efe0cb"/>
+<path d="M225 545C234 508 280 490 330 490C380 490 426 508 435 545Z" fill="#cdbfab"/>
+<path d="M262 545C266 515 296 497 330 497C364 497 394 515 398 545Z" fill="#fff7ec"/>
+</g>
+<g class="mi-head">
+<g class="mi-earL"><polygon points="160,93 262,157 165,235" fill="#6c5a50"/><polygon points="184,146 240,172 190,208" fill="#e9a9a6"/></g>
+<g class="mi-earR"><polygon points="499,93 397,157 494,235" fill="#6c5a50"/><polygon points="475,146 419,172 469,208" fill="#e9a9a6"/></g>
+<ellipse cx="330" cy="298" rx="178" ry="163" fill="#d9c8b3"/>
+<g clip-path="url(#miHead)"><path d="M130 262Q330 176 530 262L530 480L130 480Z" fill="#f6ead9"/></g>
+<path d="M286 219L292 180L311 206L330 168L349 206L368 180L374 219" fill="none" stroke="#5a4742" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="208" cy="352" rx="21" ry="20" fill="#f2c3be" opacity=".85"/><ellipse cx="452" cy="352" rx="21" ry="20" fill="#f2c3be" opacity=".85"/>
+<g stroke="#7a6359" stroke-width="7" stroke-linecap="round" fill="none"><path d="M178 295Q214 291 237 314"/><path d="M173 332Q205 328 235 342"/><path d="M482 295Q446 291 423 314"/><path d="M487 332Q455 328 425 342"/></g>
+<ellipse cx="330" cy="360" rx="70" ry="48" fill="#fff7ea"/>
+<g class="mi-eye"><ellipse cx="262" cy="281" rx="35" ry="40" fill="#a8dcf5" stroke="#6a5248" stroke-width="5"/><ellipse cx="262" cy="285" rx="14" ry="25" fill="#1c2430"/><circle cx="274" cy="264" r="11" fill="#fff"/><circle cx="250" cy="297" r="5.5" fill="#fff"/></g>
+<g class="mi-eye"><ellipse cx="398" cy="281" rx="35" ry="40" fill="#a8dcf5" stroke="#6a5248" stroke-width="5"/><ellipse cx="398" cy="285" rx="14" ry="25" fill="#1c2430"/><circle cx="410" cy="264" r="11" fill="#fff"/><circle cx="386" cy="297" r="5.5" fill="#fff"/></g>
+<polygon points="310,328 350,328 330,349" fill="#e59a9a" stroke="#c9787e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M287 364Q298 386 330 353Q362 386 373 364" fill="none" stroke="#4a3b38" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="mi-whL" stroke="#b5a8a5" stroke-width="4.5" stroke-linecap="round"><path d="M118 349L218 363"/><path d="M128 403L220 385"/></g>
+<g class="mi-whR" stroke="#b5a8a5" stroke-width="4.5" stroke-linecap="round"><path d="M542 349L442 363"/><path d="M532 403L440 385"/></g>
+</g>
+<path d="M238 426Q330 468 422 426" fill="none" stroke="#2f5d9e" stroke-width="20" stroke-linecap="round"/>
+<g class="mi-bell"><circle cx="330" cy="465" r="24" fill="#f2b36d" stroke="#c07a2c" stroke-width="4"/><path d="M330 482V451M316 465L330 451L344 465" fill="none" stroke="#4a3020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<g fill="#1c2736"><path d="M599 403.5V388.8H622.1V236.9H599V222.2H673.8L725.5 338.5L777.5 222.2H852.2V236.9H829V388.8H852.2V403.5H758.9V388.8H782V250.5L725.8 376.9H695.1L639.1 250.5V388.8H662.1V403.5Z"/><path d="M886.7 237.8Q886.7 228 893.5 221.3Q900.3 214.5 910.1 214.5Q919.7 214.5 926.4 221.3Q933.2 228 933.2 237.8Q933.2 247.4 926.4 254.2Q919.7 260.9 910.1 260.9Q900.3 260.9 893.5 254.2Q886.7 247.6 886.7 237.8ZM933.7 388.8H952.1V403.5H872.3V388.8H890.7V289.1H872.3V274.4H933.7Z"/><path d="M1095.3 324.2V388.8H1113.7V403.5H1052.3V387.1Q1043.8 397.3 1033.4 402.1Q1022.9 407 1009.6 407Q989.8 407 979.1 396.4Q968.5 385.7 968.5 366Q968.5 344.2 983.8 333.4Q999 322.6 1029.7 322.6H1052.3V315Q1052.3 299.3 1044.9 291.8Q1037.5 284.4 1021.9 284.4Q1009.1 284.4 1002.1 289.6Q995.1 294.9 992.2 306.9H978.5V279.1Q990 275 1002.4 272.9Q1014.8 270.9 1028.5 270.9Q1063.1 270.9 1079.2 283.7Q1095.3 296.6 1095.3 324.2ZM1052.3 362.9V337.1H1036.2Q1024.1 337.1 1017.7 343.6Q1011.3 350.2 1011.3 362.4Q1011.3 374.7 1015.9 380.8Q1020.6 386.8 1030.2 386.8Q1040.2 386.8 1046.2 380.3Q1052.3 373.7 1052.3 362.9Z"/></g>
+</svg>
+      </a>
+      <a class="rubi" href="https://easylandx.github.io/missi/" target="_blank" rel="noopener" aria-label="Missi">
+        <svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" focusable="false">
+<defs>
+<clipPath id="msClip"><rect width="1200" height="545"/></clipPath>
+<clipPath id="msHead"><ellipse cx="330" cy="305" rx="146" ry="126"/></clipPath>
+</defs>
+<rect width="1200" height="630" fill="#eee8f6"/>
+<circle cx="330" cy="315" r="230" fill="#e5dcf6"/>
+<g clip-path="url(#msClip)">
+<g class="ms-body">
+<path d="M192 545C194 470 255 427 330 427C405 427 466 470 468 545Z" fill="#2b2227"/>
+<path d="M192 545C193 482 232 440 290 430C264 470 262 510 266 545Z" fill="#d9822b"/>
+<ellipse cx="330" cy="505" rx="57" ry="60" fill="#f4dfb8"/>
+</g>
+<g class="ms-book"><g transform="rotate(8 427 490)"><rect x="387" y="459" width="80" height="62" rx="9" fill="#8fae8b"/><rect x="387" y="459" width="11" height="62" rx="5" fill="#6f8f6c"/><path d="M413 479H449M413 494H441" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g>
+<g class="ms-head">
+<g class="ms-earL"><polygon points="192,143 282,200 205,257" fill="#d9822b"/><polygon points="212,176 255,198 216,230" fill="#e8a7a0"/></g>
+<g class="ms-earR"><polygon points="468,143 378,200 455,257" fill="#2b2227"/><polygon points="449,176 405,198 444,228" fill="#e8a7a0"/></g>
+<ellipse cx="330" cy="305" rx="146" ry="126" fill="#2b2227"/>
+<g clip-path="url(#msHead)">
+<path d="M170 330C170 230 215 183 322 180C300 200 255 230 230 262C210 285 196 315 185 335Z" fill="#d9822b"/>
+<path d="M214 262C225 230 265 207 300 200C280 225 250 250 236 262Z" fill="#2b2227"/>
+<path d="M396 342C398 324 424 314 458 320C474 330 462 354 436 366C412 368 395 358 396 342Z" fill="#d9822b"/>
+</g>
+<path d="M320 181Q304 240 320 306L340 306Q356 240 340 181Z" fill="#f4d9a8"/>
+<path d="M320 285L330 276L340 285L338 330L322 330Z" fill="#e8a860"/>
+<ellipse cx="230" cy="352" rx="17" ry="17" fill="#7a5558" opacity=".9"/><ellipse cx="430" cy="352" rx="17" ry="17" fill="#e8a070" opacity=".8"/>
+<g stroke="#e9d9a8" stroke-width="5" stroke-linecap="round" fill="none"><path d="M254 231Q272 220 292 230"/><path d="M368 231Q386 220 406 230"/></g>
+<ellipse cx="330" cy="365" rx="57" ry="42" fill="#f2c68a"/>
+<g class="ms-eye"><circle cx="275" cy="290" r="43" fill="#3b3338"/><ellipse cx="275" cy="290" rx="25" ry="28" fill="#eab94f"/><ellipse cx="275" cy="291" rx="10" ry="22" fill="#1c1619"/><circle cx="283" cy="278" r="7" fill="#fff"/></g>
+<g class="ms-eye"><circle cx="385" cy="290" r="43" fill="#3b3338"/><ellipse cx="385" cy="290" rx="25" ry="28" fill="#eab94f"/><ellipse cx="385" cy="291" rx="10" ry="22" fill="#1c1619"/><circle cx="393" cy="278" r="7" fill="#fff"/></g>
+<g fill="none" stroke="#c9a040" stroke-width="7" stroke-linecap="round"><circle cx="275" cy="290" r="43"/><circle cx="385" cy="290" r="43"/><path d="M318 285Q330 276 342 285"/><path d="M232 280L190 268"/><path d="M428 280L468 268"/></g>
+<polygon points="315,335 345,335 330,350" fill="#d98088"/>
+<path d="M330 350V358M330 358Q321 378 298 365M330 358Q339 378 362 365" fill="none" stroke="#4d3a3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="ms-whL" stroke="#d8d0dc" stroke-width="4" stroke-linecap="round"><path d="M157 353L238 363"/><path d="M165 398L240 382"/></g>
+<g class="ms-whR" stroke="#d8d0dc" stroke-width="4" stroke-linecap="round"><path d="M503 353L422 363"/><path d="M495 398L420 382"/></g>
+</g>
+<path d="M255 412Q330 442 405 412" fill="none" stroke="#6c55b0" stroke-width="17" stroke-linecap="round"/>
+</g>
+<g fill="#2c2741"><path d="M648 369.9V361.1H661.8V270.2H648V261.4H692.8L723.7 331L754.8 261.4H799.5V270.2H785.6V361.1H799.5V369.9H743.7V361.1H757.5V278.3L723.9 354H705.5L672 278.3V361.1H685.8V369.9Z"/><path d="M820.1 270.8Q820.1 264.9 824.2 260.9Q828.3 256.8 834.2 256.8Q839.9 256.8 843.9 260.9Q848 264.9 848 270.8Q848 276.5 843.9 280.6Q839.9 284.6 834.2 284.6Q828.3 284.6 824.2 280.6Q820.1 276.6 820.1 270.8ZM848.2 361.1H859.3V369.9H811.6V361.1H822.5V301.4H811.6V292.7H848.2Z"/><path d="M870 367.6V346.1H878.2Q879.2 354.7 884.7 359.2Q890.1 363.8 899.5 363.8Q907.3 363.8 911.5 361.1Q915.7 358.3 915.7 353.3Q915.7 348.6 913 346.1Q910.4 343.5 902.7 341.6L892.1 338.9Q880.1 336 874.8 330.4Q869.4 324.8 869.4 315.4Q869.4 302.8 878.1 296.7Q886.8 290.5 905 290.5Q911.8 290.5 919.6 291.7Q927.3 292.8 936.7 295.2V314.7H928.5Q927.8 306.8 922.8 302.8Q917.9 298.8 908.6 298.8Q900.7 298.8 896.7 301.3Q892.6 303.8 892.6 308.6Q892.6 312.5 895 314.7Q897.3 317 903.3 318.5L913.9 321.2Q929 325.1 934.9 330.7Q940.7 336.4 940.7 346.5Q940.7 359.6 931.3 365.8Q922 372 902.3 372Q895.1 372 887 370.9Q879 369.8 870 367.6Z"/><path d="M953.8 367.6V346.1H962Q963 354.7 968.4 359.2Q973.9 363.8 983.3 363.8Q991.1 363.8 995.3 361.1Q999.5 358.3 999.5 353.3Q999.5 348.6 996.8 346.1Q994.1 343.5 986.5 341.6L975.9 338.9Q963.9 336 958.5 330.4Q953.2 324.8 953.2 315.4Q953.2 302.8 961.9 296.7Q970.6 290.5 988.8 290.5Q995.6 290.5 1003.3 291.7Q1011.1 292.8 1020.5 295.2V314.7H1012.2Q1011.6 306.8 1006.6 302.8Q1001.6 298.8 992.3 298.8Q984.5 298.8 980.5 301.3Q976.4 303.8 976.4 308.6Q976.4 312.5 978.7 314.7Q981.1 317 987.1 318.5L997.6 321.2Q1012.8 325.1 1018.6 330.7Q1024.4 336.4 1024.4 346.5Q1024.4 359.6 1015.1 365.8Q1005.8 372 986.1 372Q978.9 372 970.8 370.9Q962.8 369.8 953.8 367.6Z"/><path d="M1044.2 270.8Q1044.2 264.9 1048.3 260.9Q1052.3 256.8 1058.2 256.8Q1064 256.8 1068 260.9Q1072 264.9 1072 270.8Q1072 276.5 1068 280.6Q1064 284.6 1058.2 284.6Q1052.3 284.6 1048.3 280.6Q1044.2 276.6 1044.2 270.8ZM1072.3 361.1H1083.4V369.9H1035.6V361.1H1046.6V301.4H1035.6V292.7H1072.3Z"/></g>
+</svg>
+      </a>
+      </div></div>
       <div class="offer" role="note" aria-label="Página web + app: 50% de descuento con el código EASYX"><span class="offer-t"><span class="dot"></span>Página web + app</span><span class="offer-d"><b>50%</b> DTO.</span><span class="offer-c">CÓDIGO <b>EASYX</b></span></div>
       <h1 id="hero-title"></h1>
       <p class="lede m">EasyLandX crea tu página web y una app móvil a medida, juntas: un solo pack para negocios, con un mensaje claro y un clic seguro.</p>
@@ -1191,5 +1298,37 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 })();
 </script>
 
+
+<script>
+(function(){
+  var rot=document.getElementById('rubiRot'), track=document.getElementById('rubiTrack');
+  if(!rot||!track) return;
+  var paused=false, busy=false, timer=null, INTERVAL=8000;
+  function tabs(){ Array.prototype.forEach.call(track.children,function(a,i){ a.tabIndex=i===0?0:-1; a.setAttribute('aria-hidden',i===0?'false':'true'); }); }
+  function next(){
+    if(busy||paused||document.hidden) return;
+    busy=true;
+    track.classList.add('slide');
+    track.style.transform='translateX(-100%)';
+    var done=false;
+    function end(){
+      if(done) return; done=true;
+      track.removeEventListener('transitionend',end);
+      track.classList.remove('slide');
+      track.appendChild(track.firstElementChild);
+      track.style.transform='translateX(0)';
+      tabs(); busy=false;
+    }
+    track.addEventListener('transitionend',end);
+    setTimeout(end,1000);
+  }
+  function start(){ clearInterval(timer); timer=setInterval(next,INTERVAL); }
+  rot.addEventListener('mouseenter',function(){paused=true;});
+  rot.addEventListener('mouseleave',function(){paused=false; start();});
+  rot.addEventListener('focusin',function(){paused=true;});
+  rot.addEventListener('focusout',function(){paused=false; start();});
+  tabs(); start();
+})();
+</script>
 </body>
 </html>
