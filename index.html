@@ -115,16 +115,23 @@ h1 em{font-style:normal; font-weight:600; color:var(--a)}
 .rubi{display:block; width:100%; margin:0 0 clamp(6px,1.2vh,10px); border-radius:6px; line-height:0; box-shadow:0 0 0 .5px rgba(3,26,46,.35),0 6px 18px -10px rgba(3,26,46,.6); transition:transform .18s ease,box-shadow .18s ease}
 .rubi:hover,.rubi:focus-visible{transform:translateY(-2px); box-shadow:0 0 0 .5px rgba(3,26,46,.5),0 10px 22px -10px rgba(3,26,46,.7)}
 .rubi svg{display:block; width:100%; height:auto; border-radius:6px}
-.rubi text{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-weight:700; fill:#0b1a2e}
-.rb-earL{transform-origin:215px 255px; animation:rbEarL 5s ease-in-out infinite}
-.rb-earR{transform-origin:365px 255px; animation:rbEarR 6s ease-in-out 1.3s infinite}
-.rb-tail{transform-origin:425px 580px; animation:rbTail 3.2s ease-in-out infinite}
+.rb-earL{transform-box:view-box; transform-origin:232px 222px; animation:rbEarL 5s ease-in-out infinite}
+.rb-earR{transform-box:view-box; transform-origin:428px 222px; animation:rbEarR 6s ease-in-out 1.3s infinite}
+.rb-tail{transform-box:view-box; transform-origin:455px 505px; animation:rbTail 3.2s ease-in-out infinite}
 .rb-eye{transform-box:fill-box; transform-origin:center; animation:rbBlink 4.6s ease-in-out infinite}
+.rb-whL{transform-box:view-box; transform-origin:222px 350px; animation:rbWhL 4s ease-in-out .6s infinite}
+.rb-whR{transform-box:view-box; transform-origin:438px 350px; animation:rbWhR 4s ease-in-out .6s infinite}
+.rb-body{transform-box:view-box; transform-origin:330px 540px; animation:rbBreath 3.6s ease-in-out infinite}
+.rb-head{transform-box:view-box; transform-origin:330px 420px; animation:rbHead 7s ease-in-out infinite}
 @keyframes rbEarL{0%,80%,100%{transform:rotate(0)} 86%{transform:rotate(-7deg)} 92%{transform:rotate(2deg)}}
 @keyframes rbEarR{0%,78%,100%{transform:rotate(0)} 84%{transform:rotate(7deg)} 90%{transform:rotate(-2deg)}}
 @keyframes rbTail{0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(7deg)}}
 @keyframes rbBlink{0%,90%,100%{transform:scaleY(1)} 93%{transform:scaleY(.08)} 96%{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){.rb-earL,.rb-earR,.rb-tail,.rb-eye{animation:none}}
+@keyframes rbWhL{0%,70%,100%{transform:rotate(0)} 76%{transform:rotate(-3deg)} 84%{transform:rotate(2deg)}}
+@keyframes rbWhR{0%,70%,100%{transform:rotate(0)} 76%{transform:rotate(3deg)} 84%{transform:rotate(-2deg)}}
+@keyframes rbBreath{0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.025)}}
+@keyframes rbHead{0%,100%{transform:rotate(0)} 35%{transform:rotate(-1.6deg)} 70%{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.rb-earL,.rb-earR,.rb-tail,.rb-eye,.rb-whL,.rb-whR,.rb-body,.rb-head{animation:none}}
 
 
 /* left column: panels keep their content height, so the banner is never squashed or cropped */
@@ -486,35 +493,39 @@ html.m-phos body .zf{-webkit-filter:grayscale(1) sepia(1) hue-rotate(70deg) satu
   <!-- LEFT: mission -->
   <section class="col col-m" aria-label="EasyLandX">
     <div class="panel mission appsec-wrap">
-      <a class="rubi" href="https://easylandx.github.io/app/rubi.html?lang=en" target="_blank" rel="noopener" aria-label="I'm Rubi. Ideas for your business">
+      <a class="rubi" href="https://easylandx.github.io/rubi/" target="_blank" rel="noopener" aria-label="Rubi">
         <svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" focusable="false">
-          <defs><radialGradient id="rbBg" cx="40%" cy="42%" r="65%"><stop offset="0" stop-color="#fbffa6"/><stop offset=".45" stop-color="#f8ff6a"/><stop offset="1" stop-color="#f3ff3a"/></radialGradient></defs>
+          <defs>
+            <linearGradient id="rbBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9b8"/><stop offset="1" stop-color="#ffe6c2"/></linearGradient>
+            <radialGradient id="rbGlow" cx=".5" cy=".27" r=".6"><stop offset="0" stop-color="#fffaf4"/><stop offset=".375" stop-color="#ffedd7"/><stop offset=".85" stop-color="#ffe3bf"/><stop offset="1" stop-color="#ffe0b9"/></radialGradient>
+            <mask id="rbTailM" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="630"><path d="M482 376C490 400 493 430 485 456C477 482 458 496 432 508" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></mask>
+            <clipPath id="rbClip"><circle cx="330" cy="315" r="230"/></clipPath>
+          </defs>
           <rect width="1200" height="630" fill="url(#rbBg)"/>
-          <g class="rb-tail" fill="none" stroke-linecap="round">
-            <path d="M425 578C508 572 522 482 470 436" stroke="#f0a55c" stroke-width="38"/>
-            <path d="M462 428L479 444" stroke="#c87a35" stroke-width="38"/>
+          <circle cx="330" cy="315" r="230" fill="url(#rbGlow)"/>
+          <g clip-path="url(#rbClip)">
+            <g transform="translate(330 309) scale(.88) translate(-330 -295.5)">
+            <g class="rb-tail"><path d="M482 376C490 400 493 430 485 456C477 482 458 496 432 508" fill="none" stroke="#f58a1f" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><g mask="url(#rbTailM)" stroke="#e37d18" stroke-width="8" fill="none"><path d="M458 418L514 424"/><path d="M454 456L512 468"/><path d="M436 482L490 514"/></g></g>
+            <g class="rb-body">
+              <ellipse cx="330" cy="545" rx="140" ry="123" fill="#f58a1f"/>
+              <path d="M280 620C280 497 305 475 330 475C355 475 380 497 380 620Z" fill="#fff3e2"/>
+            </g>
+            <g class="rb-head">
+              <g class="rb-earL"><polygon points="192,149 262,186 206,237" fill="#f58a1f"/><polygon points="209,175 247,196 216,224" fill="#ffb3a6"/></g>
+              <g class="rb-earR"><polygon points="469,149 399,186 454,237" fill="#f58a1f"/><polygon points="451,175 413,196 444,224" fill="#ffb3a6"/></g>
+              <ellipse cx="330" cy="295.5" rx="139" ry="125.5" fill="#f58a1f"/>
+              <g stroke="#c96a0c" stroke-width="8" stroke-linecap="round" fill="none"><path d="M295 182L304 220"/><path d="M330 171V222"/><path d="M365 182L356 220"/><path d="M196 300H226"/><path d="M196 330H223"/><path d="M464 300H434"/><path d="M464 330H437"/></g>
+              <ellipse cx="330" cy="352.5" rx="65" ry="47.5" fill="#fff3e2"/>
+              <g class="rb-eye"><ellipse cx="276" cy="286.5" rx="24" ry="28" fill="#fff"/><ellipse cx="276" cy="290" rx="15" ry="20" fill="#4fb35a"/><ellipse cx="276" cy="291" rx="6" ry="16" fill="#1d1208"/><circle cx="268" cy="280" r="5" fill="#fff"/></g>
+              <g class="rb-eye"><ellipse cx="384" cy="286.5" rx="24" ry="28" fill="#fff"/><ellipse cx="384" cy="290" rx="15" ry="20" fill="#4fb35a"/><ellipse cx="384" cy="291" rx="6" ry="16" fill="#1d1208"/><circle cx="376" cy="280" r="5" fill="#fff"/></g>
+              <polygon points="313.500,331 346.500,331 330,348.500" fill="#ff8fa0"/>
+              <path d="M330 348V357M330 357C326 373 312 372 304 362M330 357C334 373 348 372 356 362" fill="none" stroke="#6b3a14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="rb-whL" stroke="#fffefb" stroke-width="3.5" stroke-linecap="round"><path d="M155 330L222 342"/><path d="M151 375L222 361"/></g>
+              <g class="rb-whR" stroke="#fffefb" stroke-width="3.5" stroke-linecap="round"><path d="M505 330L438 342"/><path d="M509 374L438 361"/></g>
+            </g>
+            </g>
           </g>
-          <path d="M149 599A141 113 0 0 1 431 599Z" fill="#00e5ff"/>
-          <rect x="257" y="425" width="66" height="60" fill="#f0a55c"/>
-          <path d="M247 492Q290 522 333 492" fill="none" stroke="#0b1a2e" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="290" cy="515" r="15" fill="#ffd23f" stroke="#0b1a2e" stroke-width="5"/>
-          <path d="M283 515H297" stroke="#0b1a2e" stroke-width="4" stroke-linecap="round"/>
-          <g class="rb-earL"><polygon points="165,130 169,300 268,208" fill="#f0a55c"/><polygon points="184,166 233,197 200,240" fill="#ff2bd6"/></g>
-          <g class="rb-earR"><polygon points="416,130 412,300 312,208" fill="#f0a55c"/><polygon points="396,166 347,197 380,240" fill="#ff2bd6"/></g>
-          <circle cx="290" cy="310" r="122" fill="#f0a55c"/>
-          <g stroke="#c87a35" stroke-width="11" stroke-linecap="round"><path d="M259 205L265 232"/><path d="M290 199V232"/><path d="M321 205L315 232"/></g>
-          <circle cx="213" cy="362" r="20" fill="#f79a86" opacity=".85"/><circle cx="366" cy="362" r="20" fill="#f79a86" opacity=".85"/>
-          <ellipse cx="290" cy="388" rx="64" ry="44" fill="#ffe5cc"/>
-          <g class="rb-eye"><circle cx="238" cy="316" r="22" fill="#b6f21a"/><ellipse cx="238" cy="317" rx="6" ry="18" fill="#2b1206"/><circle cx="245" cy="306" r="4" fill="#fff"/></g>
-          <g class="rb-eye"><circle cx="342" cy="316" r="22" fill="#b6f21a"/><ellipse cx="342" cy="317" rx="6" ry="18" fill="#2b1206"/><circle cx="349" cy="306" r="4" fill="#fff"/></g>
-          <polygon points="272,353 308,353 290,373" fill="#ff4fb5" stroke="#c2185b" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M290 373V388M290 388Q280 401 265 392M290 388Q300 401 315 392" fill="none" stroke="#8a4b22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <g stroke="#5b5f4d" stroke-width="3.5" stroke-linecap="round"><path d="M135 352L222 372"/><path d="M130 390L220 388"/><path d="M144 430L226 401"/><path d="M446 352L358 372"/><path d="M451 390L360 388"/><path d="M437 430L354 401"/></g>
-          <text x="585" y="252" font-size="66" font-weight="800">I'm Rubi.</text>
-          <text x="585" y="330" font-size="35">Ideas for your business</text>
-          <rect x="592" y="414" width="228" height="78" fill="#0b1a2e"/>
-          <rect x="586" y="408" width="226" height="76" fill="#ff2bd6" stroke="#0b1a2e" stroke-width="3"/>
-          <text x="699" y="457" font-size="31" text-anchor="middle">EasyLandX</text>
+          <g fill="#322010" transform="translate(640 377) scale(.083 -.083)"><path transform="translate(0 0)" d="M1087 729Q1176 716 1237.0 670.0Q1298 624 1343 537L1561 121H1714V0H1223L985 451Q916 591 867.5 629.5Q819 668 733 668H672V121H864V0H96V121H287V1372H96V1493H948Q1208 1493 1349.5 1388.5Q1491 1284 1491 1092Q1491 936 1390.5 845.5Q1290 755 1087 729ZM672 788H803Q943 788 1018.5 864.0Q1094 940 1094 1081Q1094 1222 1018.5 1297.0Q943 1372 803 1372H672Z"/> <path transform="translate(1702 0)" d="M1268 1063V121H1419V0H913V150Q850 55 768.0 13.0Q686 -29 561 -29Q382 -29 290.5 76.5Q199 182 199 387V942H47V1063H553V442Q553 244 586.0 190.5Q619 137 707 137Q814 137 863.5 216.0Q913 295 913 467V942H784V1063Z"/> <path transform="translate(3191 0)" d="M199 121V1436H47V1556H553V928Q598 1011 674.0 1051.5Q750 1092 862 1092Q1089 1092 1219.5 942.5Q1350 793 1350 532Q1350 271 1219.5 121.0Q1089 -29 862 -29Q750 -29 674.0 11.5Q598 52 553 135V0H47V121ZM553 479Q553 293 600.5 210.0Q648 127 754 127Q863 127 907.5 215.0Q952 303 952 532Q952 761 907.5 848.5Q863 936 754 936Q648 936 600.5 853.0Q553 770 553 584Z"/> <path transform="translate(4623 0)" d="M188 1364Q188 1445 244.0 1500.5Q300 1556 381 1556Q460 1556 515.5 1500.5Q571 1445 571 1364Q571 1285 515.5 1229.5Q460 1174 381 1174Q300 1174 244.0 1229.0Q188 1284 188 1364ZM575 121H727V0H70V121H221V942H70V1063H575Z"/></g>
         </svg>
       </a>
       <div class="offer" role="note" aria-label="Web page + app: 50% off with code EASYX"><span class="offer-t"><span class="dot"></span>Web page + app</span><span class="offer-d"><b>50%</b> OFF</span><span class="offer-c">CODE <b>EASYX</b></span></div>
